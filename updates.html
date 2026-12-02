@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See recent activity, tutoring updates, and event notices in UPdates.">
+  <title>ISKOmmunity | UPdates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Rampart+One&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/updates.css">
+  <link rel="stylesheet" href="CSS/community-theme.css">
+  <script src="JS/interface-language.js" defer></script>
+  <script src="JS/site-preferences.js" defer></script>
+  <script src="JS/updates.js" defer></script>
+</head>
+<body>
+  <div class="updates-page">
+      <header class="topbar site-header">
+        <a class="site-wordmark" href="homepage.html">ISKOmmunity</a>
+        <form class="site-search" role="search">
+          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="m15.4 15.4 4.1 4.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+          </svg>
+          <input type="search" aria-label="Search UPdates" placeholder="Search UPdates" id="header-search">
+          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" fill="currentColor"></path>
+            <path d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V21m-3 0h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+          </svg>
+        </form>
+        <nav class="site-navigation" aria-label="Main navigation">
+          <a class="site-home" href="homepage.html" aria-label="Home">
+            <svg class="site-home-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"></path>
+            </svg>
+          </a>
+          <a href="aralhub.html" aria-label="Aral Hub"><img src="homepage_assets/icon-stories.png" alt=""></a>
+          <a href="iskomunidad.html" aria-label="ISKomunidad"><img src="homepage_assets/icon-groups.png" alt=""></a>
+          <a href="ikotmarket.html" aria-label="Ikot Market"><img src="homepage_assets/icon-store.png" alt=""></a>
+          <a href="iskonektado.html" aria-label="Messages"><img src="homepage_assets/icon-chat.png" alt=""></a>
+          <a href="updates.html" aria-current="page" aria-label="UPdates"><img src="homepage_assets/icon-notifications.png" alt=""></a>
+          <a href="iskaganapan.html" aria-label="Events"><img src="homepage_assets/icon-calendar.png" alt=""></a>
+          <a class="site-profile" href="sentro.html" aria-label="Your profile"><img src="homepage_assets/icon-account.png" alt=""></a>
+        </nav>
+      </header>
+    <div class="maroon-rule" aria-hidden="true"></div>
+    <main class="updates-content">
+      <header class="workspace-heading"><h1>UPdates</h1></header>
+      <ul class="updates-list">
+        <li id="peer-tutoring-update">
+          <a class="update-icon" href="aralhub.html#peer-tutors" aria-label="Open peer tutors"><img src="homepage_assets/icon-stories.png" alt=""></a>
+          <div>
+            <h2>Kimi12 accepted your peer-tutoring request.</h2>
+            <p>Math 26 peer tutoring meets online every Tuesday, 6:00–8:00 PM.</p>
+          </div>
+        </li>
+        <li id="python-workshop-update">
+          <a class="update-icon" href="iskomunidad.html" aria-label="Open ISKomunidad"><img src="homepage_assets/icon-groups.png" alt=""></a>
+          <div>
+            <h2>SPARCS added an event.</h2>
+            <article class="event-preview" aria-labelledby="workshop-title">
+              <h3 id="workshop-title">Python Workshop</h3>
+              <p><time datetime="2026-10-14">October 14, 2026</time></p>
+              <p>Learn how to use Python to turn your ideas into working projects.</p>
+              <ul>
+                <li>Open to all SPARCS members</li>
+                <li>No experience needed</li>
+                <li>Free for volunteers</li>
+                <li>Tickets available through SPARCS</li>
+              </ul>
+              <a href="iskaganapan.html#python-workshop">View event</a>
+            </article>
+          </div>
+        </li>
+        <li>
+          <a class="update-icon" href="iskonektado.html#kimi12" aria-label="Open messages"><img src="homepage_assets/icon-chat.png" alt=""></a>
+          <div><h2>Kimi12 sent you a message.</h2></div>
+        </li>
+        <li>
+          <a class="update-icon" href="ikotmarket.html" aria-label="Open Ikot Market"><img src="homepage_assets/icon-store.png" alt=""></a>
+          <div>
+            <h2>Ethan13 replied to your query.</h2>
+            <blockquote>“Yes po! Item is still available. Shipping fee is not included in the price po... Medyo malayo kasi po ang sa inyo.”</blockquote>
+          </div>
+        </li>
+        <li id="study-group-update">
+          <a class="update-icon" href="aralhub.html#study-groups" aria-label="Open study groups"><img src="homepage_assets/icon-stories.png" alt=""></a>
+          <div><h2>Mckaine11 joined your study group for CMSC 3.</h2></div>
+        </li>
+        <li>
+          <a class="update-icon" href="aralhub.html" aria-label="Open Aral Hub"><img src="homepage_assets/icon-stories.png" alt=""></a>
+          <div>
+            <h2>The selected tutor is reviewing your peer-tutoring request.</h2>
+            <p>Expected result by <time datetime="2026-09-21T07:00">September 21, 2026 at 7:00 AM</time>.</p>
+          </div>
+        </li>
+      </ul>
+      <p class="updates-empty" role="status" hidden>No updates match your search.</p>
+    </main>
+  </div>
+</body>
+</html>

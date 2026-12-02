@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Edit your ISKOmmunity profile and manage language, appearance, accessibility, and privacy settings.">
+  <title>ISKOmmunity | Sentro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Rampart+One&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/sentro.css">
+  <link rel="stylesheet" href="CSS/community-theme.css">
+  <script src="JS/interface-language.js" defer></script>
+  <script src="JS/site-preferences.js" defer></script>
+  <script src="JS/organization-membership.js" defer></script>
+  <script src="JS/sentro.js" defer></script>
+</head>
+<body>
+  <div class="profile-page">
+      <header class="topbar site-header">
+        <a class="site-wordmark" href="homepage.html">ISKOmmunity</a>
+        <form class="site-search" role="search">
+          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="m15.4 15.4 4.1 4.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+          </svg>
+          <input type="search" aria-label="Find a profile setting" placeholder="Find a setting" id="header-search">
+          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" fill="currentColor"></path>
+            <path d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V21m-3 0h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+          </svg>
+        </form>
+        <nav class="site-navigation" aria-label="Main navigation">
+          <a class="site-home" href="homepage.html" aria-label="Home">
+            <svg class="site-home-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"></path>
+            </svg>
+          </a>
+          <a href="aralhub.html" aria-label="Aral Hub"><img src="homepage_assets/icon-stories.png" alt=""></a>
+          <a href="iskomunidad.html" aria-label="ISKomunidad"><img src="homepage_assets/icon-groups.png" alt=""></a>
+          <a href="ikotmarket.html" aria-label="Ikot Market"><img src="homepage_assets/icon-store.png" alt=""></a>
+          <a href="iskonektado.html" aria-label="Messages"><img src="homepage_assets/icon-chat.png" alt=""></a>
+          <a href="updates.html" aria-label="UPdates"><img src="homepage_assets/icon-notifications.png" alt=""></a>
+          <a href="iskaganapan.html" aria-label="Events"><img src="homepage_assets/icon-calendar.png" alt=""></a>
+          <a class="site-profile" href="sentro.html" aria-current="page" aria-label="Your profile"><img src="homepage_assets/icon-account.png" alt=""></a>
+        </nav>
+      </header>
+    <div class="maroon-rule" aria-hidden="true"></div>
+    <main class="profile-content">
+      <header class="workspace-heading"><h1>Sentro</h1></header>
+      <section class="profile-intro" aria-labelledby="profile-name">
+        <div class="profile-cover" aria-hidden="true"></div>
+        <div class="profile-identity">
+          <div class="profile-avatar" aria-hidden="true"><img src="homepage_assets/icon-account.png" alt=""></div>
+          <div>
+            <h2 id="profile-name">Elliot56</h2>
+            <p>UP Mindanao <span aria-hidden="true">·</span> BS Computer Science <span aria-hidden="true">·</span> 2nd Year</p>
+            <blockquote id="profile-bio">“Salamat UP - reversed”</blockquote>
+          </div>
+        </div>
+      </section>
+      <div class="profile-layout">
+        <section class="profile-details" aria-label="Profile details">
+          <dl>
+            <div><dt>Organizations</dt><dd id="profile-organizations"></dd></div>
+            <div><dt>Links</dt><dd>No links added.</dd></div>
+            <div><dt>Tags</dt><dd>No tags added.</dd></div>
+          </dl>
+        </section>
+        <aside class="profile-settings" id="settings" aria-labelledby="settings-title">
+          <h2 id="settings-title" tabindex="-1">Settings</h2>
+          <div class="settings-group">
+            <h3>Profile</h3>
+            <ul>
+              <li><button class="settings-action" type="button" id="edit-profile">Edit profile</button></li>
+            </ul>
+          </div>
+          <div class="settings-group">
+            <h3>Account</h3>
+            <ul>
+              <li><button class="settings-action" type="button" data-settings="password">Change Password</button></li>
+              <li><button class="settings-action" type="button" data-settings="two-factor">Two-factor Authentication</button></li>
+              <li><button class="settings-action" type="button" data-settings="linked-accounts">Linked Accounts</button></li>
+            </ul>
+          </div>
+          <div class="settings-group">
+            <h3>Preferences</h3>
+            <ul>
+              <li><button class="settings-action" type="button" data-settings="theme">Theme</button></li>
+              <li><button class="settings-action" type="button" data-settings="language">Language Selection</button></li>
+              <li><button class="settings-action" type="button" data-settings="notifications">Notification Settings</button></li>
+              <li><a href="updates.html">View UPdates</a></li>
+            </ul>
+          </div>
+          <div class="settings-group">
+            <h3>Community</h3>
+            <ul>
+              <li><a href="iskomunidad.html#org-dialog">Manage Organization Membership</a></li>
+              <li><button class="settings-action" type="button" data-settings="privacy">Privacy Controls</button></li>
+              <li><button class="settings-action" type="button" data-settings="blocking">Block or Report Users</button></li>
+            </ul>
+          </div>
+          <div class="settings-group">
+            <h3>System &amp; Support</h3>
+            <ul>
+              <li><button class="settings-action" type="button" data-settings="storage">Data &amp; Storage</button></li>
+              <li><button class="settings-action" type="button" data-settings="accessibility">Accessibility Options</button></li>
+              <li><button class="settings-action" type="button" id="open-help">Help Center &amp; FAQs</button></li>
+              <li><button class="settings-action" type="button" data-settings="contact">Contact Admin</button></li>
+            </ul>
+          </div>
+          <p id="settings-empty" role="status" hidden>No settings match your search.</p>
+          <p id="profile-feedback" role="status"></p>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <dialog class="post-dialog settings-dialog" id="profile-dialog" aria-labelledby="edit-profile-title">
+    <h2 id="edit-profile-title">Edit profile</h2>
+    <form id="profile-form">
+      <label>Display name <input name="displayName" maxlength="48" required autofocus></label>
+      <label>Bio <textarea name="bio" maxlength="240" rows="3"></textarea></label>
+      <p id="profile-save-error" role="status"></p>
+      <div class="settings-dialog-actions">
+        <button type="submit">Save profile</button>
+        <button type="button" id="cancel-profile">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="post-dialog settings-dialog" id="help-dialog" aria-labelledby="help-title">
+    <h2 id="help-title">Help Center &amp; FAQs</h2>
+    <details>
+      <summary>Where are my changes saved?</summary>
+      <p>Profile edits and planner entries are saved in this browser. You can export saved browser settings from Data &amp; Storage before clearing site data.</p>
+    </details>
+    <details>
+      <summary>Can I manage my account?</summary>
+      <p>Account registration, password recovery, and two-factor authentication require a connected account service.</p>
+    </details>
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  </dialog>
+  <dialog class="post-dialog settings-dialog" id="settings-dialog" aria-labelledby="setting-title">
+    <h2 id="setting-title"></h2>
+    <div id="setting-content"></div>
+    <p id="setting-status" role="status"></p>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </dialog>
+  <template id="setting-password"><p>Password changes require a connected account service.</p></template>
+  <template id="setting-two-factor"><p>Two-factor authentication requires a connected account service.</p></template>
+  <template id="setting-linked-accounts"><p>Linking another account requires a connected account service.</p></template>
+  <template id="setting-theme">
+    <label>Color mode
+      <select data-preference="theme"><option value="light">Light</option><option value="dark">Dark</option></select>
+    </label>
+  </template>
+  <template id="setting-language">
+    <label>Interface language
+      <select data-preference="language"><option value="en" lang="en">English</option><option value="fil" lang="fil">Filipino</option></select>
+    </label>
+  </template>
+  <template id="setting-notifications">
+    <label class="setting-checkbox"><input type="checkbox" data-preference="updateIndicator"> Show an indicator for unread UPdates</label>
+  </template>
+  <template id="setting-privacy">
+    <label class="setting-checkbox"><input type="checkbox" data-preference="hideProfileDetails"> Hide my bio and profile details on Sentro in this browser</label>
+  </template>
+  <template id="setting-blocking">
+    <form id="block-form">
+      <label>Messaging username <input name="username" required maxlength="48" placeholder="e.g. Kimi12"></label>
+      <button type="submit">Block user</button>
+    </form>
+    <ul id="blocked-users"></ul>
+    <p>Blocking hides the conversation and disables messaging with that username in this browser. Report submission requires a moderation service.</p>
+  </template>
+  <template id="setting-storage">
+    <p>Download preferences and activity saved in browser storage as a JSON file. Uploaded files are excluded.</p>
+    <button type="button" id="export-settings">Download browser data</button>
+  </template>
+  <template id="setting-accessibility">
+    <label class="setting-checkbox"><input type="checkbox" data-preference="reduceMotion"> Reduce interface motion</label>
+    <label class="setting-checkbox"><input type="checkbox" data-preference="clearFocus"> Strengthen keyboard focus outlines</label>
+  </template>
+  <template id="setting-contact"><p>An administrator contact is unavailable. Visit Help Center &amp; FAQs for help with profile edits and browser storage.</p></template>
+</body>
+</html>

@@ -1,0 +1,11 @@
+CMSC 3 | Computing fundamentals practice
+
+1. Convert binary 10110 to decimal.
+2. Give an example of a condition that checks whether a number is even.
+3. List the values of i in a loop that starts at 0 and runs while i < 4,
+   incrementing i by 1 each time.
+
+Answers
+1. 16 + 4 + 2 = 22.
+2. The remainder when the number is divided by 2 equals zero.
+3. 0, 1, 2, 3.

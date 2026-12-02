@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6e1e1e">
+  <meta name="description" content="Browse campus events and organize your tasks and class schedule in ISKaganapan.">
+  <title>ISKaganapan | ISKOmmunity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Poppins:wght@400;500;600;700&family=Rampart+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/iskaganapan.css">
+  <link rel="stylesheet" href="CSS/community-theme.css">
+  <script src="JS/interface-language.js" defer></script>
+  <script src="JS/site-preferences.js" defer></script>
+  <script src="JS/iskaganapan.js" defer></script>
+</head>
+<body>
+  <main class="stage">
+    <section class="iskaganapan" aria-label="ISKaganapan events and schedule">
+      <header class="topbar site-header">
+        <a class="site-wordmark" href="homepage.html">ISKOmmunity</a>
+        <form class="site-search" role="search">
+          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="m15.4 15.4 4.1 4.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+          </svg>
+          <input type="search" aria-label="Search events" placeholder="Search campus events" id="header-search">
+          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" fill="currentColor"></path>
+            <path d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V21m-3 0h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+          </svg>
+        </form>
+        <nav class="site-navigation" aria-label="Main navigation">
+          <a class="site-home" href="homepage.html" aria-label="Home">
+            <svg class="site-home-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"></path>
+            </svg>
+          </a>
+          <a href="aralhub.html" aria-label="Aral Hub"><img src="homepage_assets/icon-stories.png" alt=""></a>
+          <a href="iskomunidad.html" aria-label="ISKomunidad"><img src="homepage_assets/icon-groups.png" alt=""></a>
+          <a href="ikotmarket.html" aria-label="Ikot Market"><img src="homepage_assets/icon-store.png" alt=""></a>
+          <a href="iskonektado.html" aria-label="Messages"><img src="homepage_assets/icon-chat.png" alt=""></a>
+          <a href="updates.html" aria-label="UPdates"><img src="homepage_assets/icon-notifications.png" alt=""></a>
+          <a href="iskaganapan.html" aria-current="page" aria-label="Events"><img src="homepage_assets/icon-calendar.png" alt=""></a>
+          <a class="site-profile" href="sentro.html" aria-label="Your profile"><img src="homepage_assets/icon-account.png" alt=""></a>
+        </nav>
+      </header>
+      <div class="maroon-rule" aria-hidden="true"></div>
+      <div class="dashboard">
+        <header class="workspace-heading"><h1>ISKaganapan</h1></header>
+        <div class="dashboard-content">
+          <section class="agenda" id="events" aria-label="Campus events">
+            <h2>Campus events</h2>
+            <p id="event-search-status" role="status" hidden>No events match your search.</p>
+            <article class="day">
+              <h3><time datetime="2026-09-21">Monday, September 21, 2026</time></h3>
+              <ul>
+                <li>- 10:00 AM – Tech Innovators: Arduino Basics Workshop</li>
+                <li>- 1:00 PM – Literary Society: Poetry Sharing Circle</li>
+                <li>- 3:00 PM – Business Guild: Startup Pitch Prep</li>
+                <li>- 6:00 PM – Community Service Org: Tree Planting Drive</li>
+              </ul>
+            </article>
+            <article class="day">
+              <h3><time datetime="2026-09-22">Tuesday, September 22, 2026</time></h3>
+              <ul>
+                <li>- 9:00 AM – Science Society: Lab Safety Orientation</li>
+                <li>- 10:00 AM – Tech Innovators: Arduino Basics Workshop</li>
+              </ul>
+            </article>
+            <article class="day">
+              <h3><time datetime="2026-09-23">Wednesday, September 23, 2026</time></h3>
+              <ul>
+                <li>- 6:00 PM – Sports Council: Friendly Basketball Match</li>
+                <li>- 7:00 PM – Alumni Association: Networking Chat</li>
+              </ul>
+            </article>
+            <article class="day" id="python-workshop">
+              <h3><time datetime="2026-10-14">Wednesday, October 14, 2026</time></h3>
+              <ul>
+                <li><a href="updates.html#python-workshop-update">SPARCS: Python Workshop</a></li>
+              </ul>
+            </article>
+          </section>
+
+          <aside class="todo" aria-labelledby="todo-title">
+            <h2 id="todo-title">To-do list</h2>
+            <form class="task-form" id="task-form">
+              <input name="task" type="text" maxlength="120" aria-label="New task" placeholder="Add a task" required>
+              <button class="planner-button" type="submit">Add task</button>
+            </form>
+            <ul class="todo-list"></ul>
+            <template id="task-template">
+              <li>
+                <input type="checkbox" aria-label="Mark task complete">
+                <input type="text" maxlength="120" aria-label="Task name">
+                <button class="planner-button" type="button" aria-label="Remove task">&times;</button>
+              </li>
+            </template>
+          </aside>
+
+          <div class="lower-row">
+            <section class="calendar" aria-label="September 2026 calendar">
+              <div class="calendar-toolbar">
+                <button class="calendar-nav" id="previous-month" type="button" aria-label="Previous month">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"></path></svg>
+                </button>
+                <div class="calendar-selectors">
+                  <select id="month-select" aria-label="Calendar month">
+                    <option value="0">Jan</option><option value="1">Feb</option><option value="2">Mar</option>
+                    <option value="3">Apr</option><option value="4">May</option><option value="5">Jun</option>
+                    <option value="6">Jul</option><option value="7">Aug</option><option value="8" selected>Sep</option>
+                    <option value="9">Oct</option><option value="10">Nov</option><option value="11">Dec</option>
+                  </select>
+                  <select id="year-select" aria-label="Calendar year"></select>
+                </div>
+                <button class="calendar-nav" id="next-month" type="button" aria-label="Next month">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"></path></svg>
+                </button>
+              </div>
+              <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Calendar dates"></div>
+            </section>
+
+            <section class="class-schedule" aria-labelledby="class-schedule-title">
+              <h2 id="class-schedule-title">Class Schedule</h2>
+              <button class="planner-button" id="add-class" type="button">Add class</button>
+              <ul class="class-list" tabindex="0" aria-label="Scheduled classes"></ul>
+              <template id="class-template">
+                <li class="class-details">
+                  <label class="class-name">Class <input name="name" type="text" maxlength="120" placeholder="Class name"></label>
+                  <label>Date <input name="date" type="date"></label>
+                  <label>Starts <input name="start" type="time"></label>
+                  <label>Ends <input name="end" type="time"></label>
+                  <button class="planner-button" type="button">Remove class</button>
+                </li>
+              </template>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

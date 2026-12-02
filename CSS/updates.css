@@ -1,0 +1,72 @@
+﻿* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+.updates-page {
+  width: min(1440px, 92vw);
+  min-height: calc(100vh - 36px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, .32);
+  background: rgba(255, 255, 255, .12);
+  box-shadow: 0 24px 48px var(--shadow);
+}
+
+.updates-page .topbar { display: flex; align-items: center; min-height: 86px; }
+.updates-page a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.updates-content {
+  flex: 1;
+  padding: clamp(16px, 3vw, 36px);
+  background: var(--community-surface);
+}
+
+.updates-content .updates-list > li { scroll-margin-top: 66px; }
+.updates-list { display: grid; gap: 12px; list-style: none; margin: 0; padding: 0; }
+.updates-list > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 14px;
+  border: 1px solid var(--community-border);
+  background: var(--community-surface);
+}
+.updates-list > li:target { border-color: var(--maroon); }
+.updates-empty { width: fit-content; padding: 12px; background: var(--community-surface); }
+
+.update-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--community-accent);
+}
+.update-icon:hover { background: #ead4d1; }
+.update-icon img { width: 20px; height: 20px; object-fit: contain; }
+.updates-list h2 { margin: 7px 0 0; color: var(--ui-text, #32191a); font-size: .95rem; font-weight: 400; line-height: 1.5; }
+.updates-list strong { color: var(--ui-accent, var(--maroon)); font-weight: 700; }
+
+.updates-list p, .updates-list blockquote {
+  margin: 5px 0 0;
+  color: var(--ui-muted, #5d4c4c);
+  font-size: .86rem;
+  line-height: 1.55;
+}
+.updates-list blockquote { border-inline-start: 2px solid #dcc7c5; padding-inline-start: 10px; }
+.event-preview {
+  margin-top: 10px;
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: var(--maroon);
+  color: white;
+}
+.event-preview h3 { margin: 0; font-size: 1.125rem; }
+.event-preview p { color: inherit; }
+.event-preview ul { margin: 8px 0 10px; padding-inline-start: 22px; font-size: .82rem; line-height: 1.55; }
+.event-preview a { color: inherit; font-size: .82rem; font-weight: 600; text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .updates-page { width: 100%; min-height: 100svh; }
+  .updates-page .topbar { position: relative; min-height: 64px; background: var(--ui-control, rgba(255, 249, 248, .88)); }
+}

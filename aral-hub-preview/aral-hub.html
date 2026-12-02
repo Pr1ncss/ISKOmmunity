@@ -1,0 +1,102 @@
+<style>
+  #aral-hub-mock { color-scheme: light dark; --brand: light-dark(#6e1e1e,#ffc3bd); --page: light-dark(#faf2f1,#23191a); --paper: light-dark(#fff,#322527); --ink: light-dark(#29191a,#fff3f2); --muted: light-dark(#695657,#dac4c4); --line: light-dark(#eadbd9,#594043); --tint: light-dark(#f5e5e3,#4b2e31); overflow-wrap:anywhere; border:1px solid var(--line); border-radius:16px; background:var(--page); color:var(--ink); font:15px/1.5 Poppins,system-ui,sans-serif; }
+  #aral-hub-mock * { box-sizing:border-box; }
+  #aral-hub-mock .bar { padding:14px clamp(16px,4vw,36px); border-bottom:1px solid var(--line); background:var(--paper); color:var(--brand); font-size:20px; font-weight:750; }
+  #aral-hub-mock .content { padding:clamp(16px,4vw,36px); }
+  #aral-hub-mock h2 { margin:0 0 18px; color:var(--brand); font-size:clamp(28px,5vw,44px); line-height:1.1; letter-spacing:-.045em; }
+  #aral-hub-mock h3 { font-size:18px; margin:0; }
+  #aral-hub-mock p { margin:0; }
+  #aral-hub-mock .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr)); gap:14px; }
+  #aral-hub-mock .panel { padding:17px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+  #aral-hub-mock .materials { grid-column:1/-1; }
+  #aral-hub-mock .section-title, #aral-hub-mock .listing, #aral-hub-mock .library { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+  #aral-hub-mock .section-title { margin-bottom:12px; }
+  #aral-hub-mock .listing { border-top:1px solid var(--line); padding-top:12px; }
+  #aral-hub-mock small { display:block; color:var(--muted); font-size:13px; }
+  #aral-hub-mock .action { display:inline-flex; align-items:center; min-height:44px; padding:6px 12px; border:1px solid var(--line); border-radius:8px; background:var(--tint); color:var(--brand); font:inherit; font-weight:650; text-decoration:none; }
+  #aral-hub-mock .primary { background:var(--brand); color:var(--page); border-color:var(--brand); }
+  #aral-hub-mock .library { grid-column:1/-1; background:var(--tint); }
+  #aral-hub-mock form { display:grid; gap:10px; margin-bottom:12px; padding:12px; border-radius:8px; background:var(--tint); }
+  #aral-hub-mock [hidden] { display:none; }
+  #aral-hub-mock label { display:grid; gap:3px; }
+  #aral-hub-mock input { min-width:0; padding:8px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); font:inherit; }
+</style>
+<section id="aral-hub-mock" aria-label="Aral Hub design preview">
+  <header class="bar">ISKOmmunity</header>
+  <div class="content">
+    <h2>Aral Hub</h2>
+    <div class="grid">
+      <section class="panel materials">
+        <div class="section-title">
+          <h3>Learning materials</h3>
+          <button class="action primary cursor-interaction" type="button" aria-expanded="false" aria-controls="aral-share-form">Share material</button>
+        </div>
+        <form id="aral-share-form" hidden>
+          <label>Title <input name="title" required maxlength="100"></label>
+          <label>Course <input name="course" required maxlength="50"></label>
+          <label>File <input name="file" type="file" required></label>
+          <div><button class="action cursor-interaction">Add to preview</button></div>
+        </form>
+        <div class="material-list" aria-live="polite">
+          <div class="listing"><div><strong>Limits and derivatives reviewer</strong><small>Math 26 · PDF</small></div></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="section-title"><h3>Study groups</h3></div>
+        <div class="listing">
+          <div><strong>Math 26 review group</strong><small>Online · Thursdays, 5–6 PM</small></div>
+          <button type="button" class="action cursor-interaction" data-details="aral-group" aria-controls="aral-group" aria-expanded="false">Group details</button>
+        </div>
+        <p id="aral-group" hidden>Bring a practice problem to work through with the group.</p>
+      </section>
+      <section class="panel">
+        <div class="section-title"><h3>Peer tutors</h3></div>
+        <div class="listing">
+          <div><strong>Kimi12</strong><small>Math 26 · Online · Tuesdays, 6–8 PM</small></div>
+          <button type="button" class="action cursor-interaction" data-details="aral-tutor" aria-controls="aral-tutor" aria-expanded="false">Tutoring details</button>
+        </div>
+        <p id="aral-tutor" hidden>Request a session. Updates shows when the tutor is reviewing your request or has accepted it.</p>
+      </section>
+      <section class="panel library">
+        <div><h3>Saliktroniko</h3><small>Find journals, e-books, and databases from the UP Libraries.</small></div>
+        <a class="action cursor-interaction" href="https://saliktroniko.up.edu.ph/" target="_blank" rel="noopener noreferrer">Open Saliktroniko</a>
+      </section>
+    </div>
+  </div>
+</section>
+<script>
+  (() => {
+    const root = document.getElementById('aral-hub-mock');
+    const form = root.querySelector('form');
+    const share = root.querySelector('[aria-controls="aral-share-form"]');
+    share.addEventListener('click', () => {
+      form.hidden = !form.hidden;
+      share.setAttribute('aria-expanded', String(!form.hidden));
+      if (!form.hidden) form.elements.title.focus();
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const entry = document.createElement('div');
+      entry.className = 'listing';
+      const text = document.createElement('div');
+      const title = document.createElement('strong');
+      const details = document.createElement('small');
+      title.textContent = form.elements.title.value;
+      details.textContent = form.elements.course.value + ' · ' + form.elements.file.files[0].name;
+      text.append(title, details);
+      entry.append(text);
+      root.querySelector('.material-list').prepend(entry);
+      form.reset();
+      form.hidden = true;
+      share.setAttribute('aria-expanded', 'false');
+      share.focus();
+    });
+    root.querySelectorAll('[data-details]').forEach(button => {
+      button.addEventListener('click', () => {
+        const details = document.getElementById(button.dataset.details);
+        details.hidden = !details.hidden;
+        button.setAttribute('aria-expanded', String(!details.hidden));
+      });
+    });
+  })();
+</script>

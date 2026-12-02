@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6e1e1e">
+  <meta name="description" content="Open conversations and manage your messages in ISKonektado.">
+  <title>ISKonektado | ISKOmmunity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Poppins:wght@400;500;600;700&family=Rampart+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/iskonektado.css">
+  <link rel="stylesheet" href="CSS/community-theme.css">
+  <script src="JS/interface-language.js" defer></script>
+  <script src="JS/site-preferences.js" defer></script>
+  <script src="JS/iskonektado.js" defer></script>
+  <script src="JS/emoji-picker.js" defer></script>
+</head>
+<body>
+  <main class="stage">
+    <section class="sentro" aria-label="ISKonektado messages">
+      <header class="topbar site-header">
+        <a class="site-wordmark" href="homepage.html">ISKOmmunity</a>
+        <form class="site-search" role="search">
+          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="m15.4 15.4 4.1 4.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+          </svg>
+          <input type="search" aria-label="Search conversations by name" placeholder="Search conversations" id="header-search">
+          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" fill="currentColor"></path>
+            <path d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V21m-3 0h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+          </svg>
+        </form>
+        <nav class="site-navigation" aria-label="Main navigation">
+          <a class="site-home" href="homepage.html" aria-label="Home">
+            <svg class="site-home-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"></path>
+            </svg>
+          </a>
+          <a href="aralhub.html" aria-label="Aral Hub"><img src="homepage_assets/icon-stories.png" alt=""></a>
+          <a href="iskomunidad.html" aria-label="ISKomunidad"><img src="homepage_assets/icon-groups.png" alt=""></a>
+          <a href="ikotmarket.html" aria-label="Ikot Market"><img src="homepage_assets/icon-store.png" alt=""></a>
+          <a href="iskonektado.html" aria-current="page" aria-label="Messages"><img src="homepage_assets/icon-chat.png" alt=""></a>
+          <a href="updates.html" aria-label="UPdates"><img src="homepage_assets/icon-notifications.png" alt=""></a>
+          <a href="iskaganapan.html" aria-label="Events"><img src="homepage_assets/icon-calendar.png" alt=""></a>
+          <a class="site-profile" href="sentro.html" aria-label="Your profile"><img src="homepage_assets/icon-account.png" alt=""></a>
+        </nav>
+      </header>
+      <div class="maroon-rule" aria-hidden="true"></div>
+      <section class="messenger" aria-label="Messages">
+        <aside class="recents" aria-label="Recent conversations">
+          <h1 class="recents-title">ISKonektado</h1>
+          <form class="conversation-search" role="search" aria-label="Find a conversation">
+            <label for="contact-search">Search by name</label>
+            <input id="contact-search" type="search" placeholder="Search names or usernames" aria-controls="conversation-list" autocomplete="off">
+          </form>
+          <p id="conversation-search-status" role="status" hidden>No matching names.</p>
+          <ul class="conversation-list" id="conversation-list">
+            <li><a class="conversation" href="#kimi12" aria-current="true" aria-label="Kimi12"><img src="homepage_assets/icon-account.png" alt=""><span>Kimi12</span></a></li>
+            <li><a class="conversation" href="#george63" aria-label="George63"><img src="homepage_assets/icon-account.png" alt=""><span>George63</span></a></li>
+            <li><a class="conversation" href="#lewis44" aria-label="Lewis44"><img src="homepage_assets/icon-account.png" alt=""><span>Lewis44</span></a></li>
+            <li><a class="conversation" href="#lando1" aria-label="Lando1"><img src="homepage_assets/icon-account.png" alt=""><span>Lando1</span></a></li>
+            <li><a class="conversation" href="#charles16" aria-label="Charles16"><img src="homepage_assets/icon-account.png" alt=""><span>Charles16</span></a></li>
+            <li><a class="conversation" href="#max3" aria-label="Max3"><img src="homepage_assets/icon-account.png" alt=""><span>Max3</span></a></li>
+            <li><a class="conversation" href="#oscar81" aria-label="Oscar81"><img src="homepage_assets/icon-account.png" alt=""><span>Oscar81</span></a></li>
+            <li><a class="conversation" href="#isack6" aria-label="Isack6"><img src="homepage_assets/icon-account.png" alt=""><span>Isack6</span></a></li>
+            <li><a class="conversation" href="#liam30" aria-label="Liam30"><img src="homepage_assets/icon-account.png" alt=""><span>Liam30</span></a></li>
+            <li><a class="conversation" href="#pierre10" aria-label="Pierre10"><img src="homepage_assets/icon-account.png" alt=""><span>Pierre10</span></a></li>
+            <li><a class="conversation" href="#arvid41" aria-label="Arvid41"><img src="homepage_assets/icon-account.png" alt=""><span>Arvid41</span></a></li>
+            <li><a class="conversation" href="#franco43" aria-label="Franco43"><img src="homepage_assets/icon-account.png" alt=""><span>Franco43</span></a></li>
+            <li><a class="conversation" href="#ollie87" aria-label="Ollie87"><img src="homepage_assets/icon-account.png" alt=""><span>Ollie87</span></a></li>
+            <li><a class="conversation" href="#gabriel5" aria-label="Gabriel5"><img src="homepage_assets/icon-account.png" alt=""><span>Gabriel5</span></a></li>
+            <li><a class="conversation" href="#nico27" aria-label="Nico27"><img src="homepage_assets/icon-account.png" alt=""><span>Nico27</span></a></li>
+            <li><a class="conversation" href="#carlos55" aria-label="Carlos55"><img src="homepage_assets/icon-account.png" alt=""><span>Carlos55</span></a></li>
+            <li><a class="conversation" href="#alex23" aria-label="Alex23"><img src="homepage_assets/icon-account.png" alt=""><span>Alex23</span></a></li>
+          </ul>
+        </aside>
+
+        <section class="chat-shell" aria-label="Chat with Kimi12">
+          <div class="chat-window">
+            <header class="chat-header">
+              <img class="avatar" src="homepage_assets/icon-account.png" alt="">
+              <h2 tabindex="-1">Kimi12</h2>
+            </header>
+            <div class="messages" aria-label="Message history">
+              <div class="message-row incoming">
+                <img src="homepage_assets/icon-account.png" alt="">
+                <p class="message">Hi! Are you still interested in the Math 26 review?</p>
+              </div>
+              <div class="message-row outgoing">
+                <p class="message">Yes! Could we go over limits and the chain rule?</p>
+                <img src="homepage_assets/icon-account.png" alt="">
+              </div>
+              <div class="message-row incoming">
+                <img src="homepage_assets/icon-account.png" alt="">
+                <p class="message">Of course. I am online Tuesdays from 6 to 8 PM. Bring a problem to work through.</p>
+              </div>
+              <div class="message-row outgoing">
+                <p class="message">That works. I will bring a few questions from the Aral Hub reviewer.</p>
+                <img src="homepage_assets/icon-account.png" alt="">
+              </div>
+            </div>
+            <p class="chat-storage-note">Messages are saved in this browser.</p>
+            <form class="composer">
+              <div id="chat-share-draft" class="chat-share-draft" hidden>
+                <p id="chat-share-preview"></p>
+                <button type="button" id="discard-share">Remove post</button>
+              </div>
+              <label class="composer-input">
+                <input name="message" type="text" maxlength="1000" aria-label="Message Kimi12" placeholder="Message">
+              </label>
+              <button class="emoji-toggle composer-tool" type="button" data-emoji-field="message" aria-label="Add emoji to message">😊</button>
+              <button class="chat-send" type="submit">Send</button>
+              <button class="composer-tool like-tool" type="button" aria-label="Send a like">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10v10H4V10h3Zm0 10h10.2a2 2 0 0 0 1.95-1.55l1.5-6A2 2 0 0 0 18.7 10H14l.7-3.1A2.4 2.4 0 0 0 12.4 4L8 10H7"></path></svg>
+              </button>
+            </form>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

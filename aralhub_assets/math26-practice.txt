@@ -1,0 +1,10 @@
+Math 26 | Limits and derivatives practice
+
+1. Find the limit of (x^2 - 4)/(x - 2) as x approaches 2.
+2. Differentiate 3x^3 - 2x + 5.
+3. Find the tangent slope of x^2 at x = 3.
+
+Answers
+1. Factor and cancel x - 2, then evaluate x + 2. The limit is 4.
+2. The derivative is 9x^2 - 2.
+3. The derivative is 2x, so the slope is 6.

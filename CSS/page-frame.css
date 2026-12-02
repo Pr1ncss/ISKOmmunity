@@ -1,0 +1,33 @@
+:root {
+  --page-frame-width: min(1440px, 92vw);
+  --page-frame-height: min(1024px, calc(100dvh - 36px));
+}
+
+.auth-page {
+  --auth-control: #fff9f8;
+  --auth-focus: #ffd4cb;
+}
+
+.auth-page :is(input, select, button, a):focus-visible {
+  outline: 2px solid var(--auth-focus);
+  outline-offset: 2px;
+}
+
+@media (min-width: 901px) {
+  body.auth-layout {
+    display: grid;
+    min-height: 100dvh;
+    place-items: center;
+  }
+
+  .page.auth-page {
+    width: var(--page-frame-width);
+    height: var(--page-frame-height);
+    min-height: 0;
+  }
+
+  .auth-page > img.background,
+  .page.auth-page::before {
+    position: fixed;
+  }
+}

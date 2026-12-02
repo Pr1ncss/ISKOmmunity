@@ -1,0 +1,370 @@
+@import url("page-frame.css");
+
+:root {
+  color-scheme: light;
+  font-family: "Anonymous Pro", monospace;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  color: #fff;
+  background: #871e2f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+input, select, button { font: inherit; }
+
+.page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 0;
+}
+
+.signup-card {
+  position: relative;
+  width: min(var(--page-frame-width), calc(var(--page-frame-height) * 1.40625));
+  aspect-ratio: 1440 / 1024;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.background {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+  pointer-events: none;
+}
+
+.page::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(121 17 42 / 14%) 0%, transparent 76%);
+  content: "";
+  pointer-events: none;
+}
+
+.brand,
+.tagline,
+.page-title,
+.honor,
+.signoff {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+}
+
+.brand {
+  top: 3.61%;
+  left: 4.58%;
+  font-family: "Rampart One", cursive;
+  font-size: 5.556cqw;
+  line-height: 1;
+  letter-spacing: -0.278cqw;
+  white-space: nowrap;
+}
+
+.tagline {
+  top: 11.82%;
+  left: 5.07%;
+  font-size: 1.111cqw;
+  line-height: 1;
+  letter-spacing: -0.056cqw;
+  white-space: nowrap;
+}
+
+.page-title {
+  top: 16.5%;
+  left: 5.07%;
+  font-size: 1.389cqw;
+  line-height: 1;
+}
+
+.signup-availability {
+  position: absolute;
+  top: 23%;
+  left: 5.07%;
+  width: min(90%, 34rem);
+  margin: 0;
+}
+.signup-availability a { color: inherit; font-weight: 700; }
+@media (max-width: 900px) {
+  .signup-availability { position: static; width: auto; margin-top: 16px; }
+}
+
+.signup-form {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  color: #fff;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.field {
+  position: absolute;
+  left: 5.07%;
+  width: 33.54%;
+  height: 4.59%;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 100%;
+  padding: 0 1.111cqw;
+  border: 1px solid #d9d9d9;
+  border-radius: 0.556cqw;
+  outline-color: #9c213e;
+  background: var(--auth-control);
+  color: #222;
+  font: 1.111cqw Arial, sans-serif;
+}
+
+.field input::placeholder { color: #333; opacity: 1; }
+
+.field select:invalid { color: #333; }
+
+.field-email { top: 19.73%; }
+.field-username { top: 25%; }
+.field-campus { top: 33.59%; }
+.field-status { top: 39.06%; }
+.field-degree { top: 44.73%; }
+.field-password { top: 53.61%; }
+.field-confirm { top: 58.89%; }
+
+.section-title {
+  position: absolute;
+  z-index: 1;
+  left: 5.07%;
+  margin: 0;
+  font-size: 1.111cqw;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.information-title { top: 31.35%; }
+.password-title { top: 51.37%; left: 5.21%; }
+
+.password-requirements {
+  position: absolute;
+  z-index: 1;
+  top: 64.16%;
+  left: 5.56%;
+  width: 26%;
+  margin: 0;
+  font-size: 0.694cqw;
+  line-height: 1.25;
+  letter-spacing: -0.02cqw;
+}
+
+.password-requirements p { margin: 0; }
+.password-requirements .requirements-heading {
+  margin-bottom: 0.35cqw;
+  font-size: 0.833cqw;
+}
+
+.signup-submit {
+  position: absolute;
+  z-index: 1;
+  top: 75.5%;
+  left: 5.07%;
+  width: 33.54%;
+  height: 4.6%;
+  border: 0;
+  border-radius: 0.556cqw;
+  background: var(--auth-control);
+  color: #6e1e1e;
+  font-size: 1.111cqw;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.signup-submit:hover,
+.signup-submit:focus-visible { background: #f0e5e7; }
+
+.form-status {
+  position: absolute;
+  z-index: 1;
+  top: 80.6%;
+  left: 5.07%;
+  width: 40%;
+  margin: 0;
+  font-size: 0.833cqw;
+}
+
+.honor {
+  top: 86.23%;
+  left: 5.42%;
+  font-size: 2.222cqw;
+  line-height: 1;
+  letter-spacing: -0.111cqw;
+  white-space: nowrap;
+}
+
+.signoff {
+  top: 90.72%;
+  left: 13.12%;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.667cqw;
+  line-height: 1;
+  letter-spacing: -0.083cqw;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .page {
+    display: block;
+    min-height: 100svh;
+    padding: 0;
+  }
+
+  .signup-card {
+    display: flex;
+    width: 100%;
+    min-height: 100svh;
+    flex-direction: column;
+    aspect-ratio: auto;
+    padding: 28px clamp(18px, 6vw, 36px);
+  }
+
+  .background {
+    object-position: 70% center;
+  }
+
+  .page::before {
+    background: linear-gradient(90deg, rgb(121 17 42 / 94%), rgb(121 17 42 / 78%));
+  }
+
+  .brand,
+  .tagline,
+  .page-title,
+  .honor,
+  .signoff {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    text-align: center;
+  }
+
+  .brand {
+    font-size: clamp(38px, 10vw, 58px);
+    letter-spacing: -0.055em;
+  }
+
+  .tagline {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.35;
+    letter-spacing: -0.03em;
+    white-space: normal;
+  }
+
+  .page-title { margin-top: 22px; font-size: 18px; }
+
+  .signup-form {
+    position: relative;
+    inset: auto;
+    display: grid;
+    gap: 9px;
+    margin-top: 10px;
+  }
+
+  .field {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: 44px;
+  }
+
+  .field input,
+  .field select {
+    padding: 0 14px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+
+  .section-title {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 12px 0 0 2px;
+    font-size: 15px;
+  }
+
+  .password-title { margin-top: 12px; }
+
+  .password-requirements {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    margin: 2px 0 0 4px;
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .password-requirements .requirements-heading {
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+
+  .signup-submit {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: 44px;
+    margin-top: 8px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+
+  .form-status {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    min-height: 1em;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .honor {
+    margin-top: 34px;
+    font-size: clamp(18px, 5vw, 26px);
+    letter-spacing: -0.04em;
+  }
+
+  .signoff {
+    margin-top: 8px;
+    font-size: 18px;
+    letter-spacing: -0.04em;
+  }
+}
+.dark-theme .auth-page .background { filter: brightness(.53); }

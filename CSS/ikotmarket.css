@@ -1,0 +1,218 @@
+﻿* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+.market {
+  display: flex;
+  flex-direction: column;
+}
+
+.market > .site-header { flex: none; }
+
+.market-search input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.market .catalog {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.market-results {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.market-results:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
+
+.market-toolbar, .market-actions, .product-footer, .product-actions, .cart-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.market-toolbar {
+  flex: none;
+  flex-wrap: wrap;
+}
+
+.market-section-title, .recent-section h2, .seller-section h2 {
+  width: fit-content;
+  margin: 0 0 12px;
+  padding: 7px 12px;
+  background: var(--community-surface);
+  font-size: 1.125rem;
+}
+
+.market-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 210px;
+  border: 1px solid #dcc7c5;
+  border-radius: 999px;
+  background: var(--ui-control, white);
+  padding: 10px 15px;
+}
+
+.market-search:focus-within, button:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 3px;
+}
+
+.market-search svg, .icon-button svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid #dcc7c5;
+  border-radius: 999px;
+  background: var(--ui-control, white);
+  color: var(--ui-accent, var(--maroon));
+  padding: 8px 14px;
+}
+
+button:hover, button[aria-pressed="true"] { background: var(--community-accent); }
+.market-actions span {
+  display: inline-block;
+  min-width: 1.4em;
+  margin-left: 3px;
+  border-radius: 999px;
+  background: var(--community-accent);
+  font-size: .85em;
+  text-align: center;
+}
+
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 10px; }
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--community-border);
+  background: var(--ui-control, white);
+  box-shadow: 0 4px 14px rgba(69, 22, 22, .07);
+}
+
+.product-photo {
+  width: min(100%, 124px);
+  aspect-ratio: 1;
+  align-self: center;
+  background: white url("../ikotmarket_assets/products.png") no-repeat;
+  background-size: 300% 200%;
+  background-position: var(--photo-x) var(--photo-y);
+}
+
+#featured .product-card:first-child .product-photo { background-size: 285% 200%; }
+#featured .product-card:nth-child(2) .product-photo { background-position-x: 53%; }
+.product-photo.is-photo { background: var(--ui-control, #fff); }
+.product-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.product-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px 10px;
+}
+
+.product-rating { margin: 0 0 4px; color: var(--ui-accent, #89501e); letter-spacing: .12em; font-size: .9rem; }
+.product-details h3 { margin: 0; color: var(--ui-text, #32191a); font-size: 1rem; line-height: 1.35; }
+.product-description { margin: 4px 0 8px; color: var(--ui-muted, #5d4c4c); font-size: .8125rem; line-height: 1.4; }
+.product-footer { justify-content: space-between; gap: 6px; margin-top: auto; }
+.product-price { font-size: 1rem; }
+.product-actions { gap: 5px; }
+.icon-button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; font-size: 1.4rem; line-height: 1; }
+
+.buy-product {
+  width: 100%;
+  margin-top: 6px;
+  border-color: var(--maroon);
+  background: var(--maroon);
+  color: white;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.buy-product:hover { background: #552020; }
+.recent-section { margin-top: 16px; padding-top: 12px; border-top: 1px solid #dcc7c5; }
+.recent-section h2 { margin-bottom: 12px; }
+.market-credits { margin-top: 12px; padding: 8px 12px; background: var(--community-surface); font-size: .8125rem; }
+.market-credits a { color: inherit; }
+
+.market-actions, .seller-actions, .listing-dialog .product-actions { flex-wrap: wrap; }
+.seller-section { margin-bottom: 16px; }
+.seller-card :is(h3, .product-description) { overflow-wrap: anywhere; }
+.seller-card .product-description { white-space: pre-wrap; }
+.listing-condition { margin: 4px 0 0; font-size: .8125rem; }
+.seller-actions { gap: 5px; margin-top: 8px; }
+.seller-actions button { padding: 5px 8px; font-size: .8rem; }
+.listing-dialog h2 { margin: 0; }
+.listing-dialog form { display: grid; gap: 10px; }
+.listing-dialog label { display: grid; gap: 4px; min-width: 0; }
+.listing-dialog label:not(.listing-checkbox) :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--community-border);
+  background: var(--ui-control, white);
+  color: inherit;
+  font: inherit;
+}
+.listing-dialog textarea { resize: vertical; }
+.listing-dialog .listing-checkbox { display: flex; gap: 6px; align-items: center; }
+.listing-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#sell-status { margin: 0; }
+#sell-status:empty { display: none; }
+
+#cart-dialog {
+  width: min(480px, calc(100% - 32px));
+  max-height: 85vh;
+  padding: 20px;
+  border: 1px solid #dcc7c5;
+  border-radius: 16px;
+  color: var(--ui-accent, var(--maroon));
+}
+
+#cart-dialog::backdrop { background: rgba(43, 16, 17, .55); }
+.cart-header { justify-content: space-between; }
+#cart-items { list-style: none; padding: 0; }
+#cart-items li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--community-border);
+}
+#cart-total { margin-bottom: 0; font-weight: 600; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 900px) {
+  body > .market { height: 100dvh; min-height: 0; overflow: hidden; }
+}
+
+@media (max-width: 680px) {
+  .market-toolbar h1 { flex-basis: 100%; }
+  .market-actions { gap: 6px; }
+}
+
+@media (max-width: 420px) {
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-footer { flex-wrap: wrap; }
+}
+

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore the ISKOmmunity feed, campus events, and news from the UP Mindanao community.">
+  <title>ISKOmmunity | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Poppins:wght@400;500;600;700&family=Rampart+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/homepage.css">
+  <link rel="stylesheet" href="CSS/community-theme.css">
+  <script src="JS/interface-language.js" defer></script>
+  <script src="JS/site-preferences.js" defer></script>
+  <script src="JS/campus-news.js" defer></script>
+  <script src="JS/homepage.js" defer></script>
+  <script src="JS/homepage-search.js" defer></script>
+  <script src="JS/emoji-picker.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#community-feed">Skip to content</a>
+  <main class="page-shell" aria-label="ISKOmmunity home page">
+    <h1 class="sr-only">ISKOmmunity home page</h1>
+    <header class="topbar site-header">
+        <a class="site-wordmark" href="homepage.html">ISKOmmunity</a>
+        <form class="site-search" role="search">
+          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="m15.4 15.4 4.1 4.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+          </svg>
+          <input type="search" aria-label="Search posts, news, and pages" placeholder="Search posts, news, and pages" id="header-search" aria-controls="home-search-results" autocomplete="off">
+          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" fill="currentColor"></path>
+            <path d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V21m-3 0h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+          </svg>
+          <section id="home-search-results" class="home-search-results" aria-label="Search results" hidden>
+            <p id="home-search-status" role="status"></p>
+            <ul id="home-search-list"></ul>
+          </section>
+        </form>
+        <nav class="site-navigation" aria-label="Main navigation">
+          <a class="site-home" href="homepage.html" aria-current="page" aria-label="Home">
+            <svg class="site-home-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"></path>
+            </svg>
+          </a>
+          <a href="aralhub.html" aria-label="Aral Hub"><img src="homepage_assets/icon-stories.png" alt=""></a>
+          <a href="iskomunidad.html" aria-label="ISKomunidad"><img src="homepage_assets/icon-groups.png" alt=""></a>
+          <a href="ikotmarket.html" aria-label="Ikot Market"><img src="homepage_assets/icon-store.png" alt=""></a>
+          <a href="iskonektado.html" aria-label="Messages"><img src="homepage_assets/icon-chat.png" alt=""></a>
+          <a href="updates.html" aria-label="UPdates"><img src="homepage_assets/icon-notifications.png" alt=""></a>
+          <a href="iskaganapan.html" aria-label="Events"><img src="homepage_assets/icon-calendar.png" alt=""></a>
+          <a class="site-profile" href="sentro.html" aria-label="Your profile"><img src="homepage_assets/icon-account.png" alt=""></a>
+        </nav>
+      </header>
+
+    <div class="rule site-divider" aria-hidden="true"></div>
+
+    <div class="content">
+      <aside class="sidebar" aria-label="Campus updates">
+        <a class="schedule-card" id="events" href="iskaganapan.html#events">
+          <h2>Campus events</h2>
+          <time datetime="2026-09-21">Monday, September 21, 2026</time>
+          <ul>
+            <li><strong>10:00 AM</strong> Arduino Basics Workshop</li>
+            <li><strong>1:00 PM</strong> Poetry Sharing Circle</li>
+            <li><strong>3:00 PM</strong> Startup Pitch Prep</li>
+            <li><strong>6:00 PM</strong> Tree Planting Drive</li>
+          </ul>
+          <span class="schedule-link">Open schedule <span aria-hidden="true">&#8594;</span></span>
+        </a>
+        <section aria-labelledby="campus-news-heading">
+          <div class="news-heading">
+            <h2 class="sidebar-title" id="campus-news-heading">Campus Balita</h2>
+            <a href="press.html">Campus Press <span aria-hidden="true">&#8594;</span></a>
+          </div>
+          <div id="news-previews"></div>
+        </section>
+      </aside>
+
+      <section class="feed" id="community-feed" aria-label="Community feed" tabindex="-1">
+        <div class="post-launcher" id="home-post-launcher">
+          <button class="post-prompt" id="open-post-composer" type="button" aria-haspopup="dialog" aria-controls="post-composer-dialog">What’s on your mind?</button>
+          <p class="post-feedback" id="feed-post-status" role="status"></p>
+        </div>
+        <dialog class="post-dialog" id="post-composer-dialog" aria-labelledby="post-composer-title">
+        <header class="post-dialog-heading">
+          <h2 id="post-composer-title">Create post</h2>
+          <button class="post-dialog-close" type="button" aria-label="Close create post">×</button>
+        </header>
+        <form class="composer" id="post-composer" aria-label="Create post">
+          <svg class="avatar" viewBox="0 0 24 24" role="img" aria-label="Your profile picture">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M5 20c.7-3.1 3.3-5 7-5s6.3 1.9 7 5"></path>
+          </svg>
+          <textarea class="composer-input" name="post" rows="2" maxlength="3000" placeholder="Write something..." aria-label="Write a post" autofocus></textarea>
+          <div class="post-media-grid" id="post-attachments" aria-label="Attachment previews" hidden></div>
+          <div class="composer-actions">
+            <input id="post-media-input" type="file" accept="image/*,video/*" multiple hidden>
+            <button class="feed-action" id="attach-media" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 3 3 4-6 6 7"/></svg>
+              Photo / video
+            </button>
+            <button class="emoji-toggle feed-action" type="button" data-emoji-field="post" aria-label="Add emoji to post">😊</button>
+            <button class="publish-post" type="submit">Post</button>
+          </div>
+          <p id="post-status" role="status" hidden></p>
+        </form>
+        </dialog>
+
+        <article id="campus-walk" class="post">
+          <header class="post-header">
+            <svg class="avatar" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.5"></circle>
+              <path d="M5 20c.7-3.1 3.3-5 7-5s6.3 1.9 7 5"></path>
+            </svg>
+            <h3>Maria43</h3>
+          </header>
+
+          <p class="post-copy">We took the scenic route after class and stopped to photograph the old campus gate, the main building, and the courtyard. I&#8217;m putting together a walking route for freshmen. Which spot should we add next?</p>
+
+          <div class="gallery" aria-label="Photos from Maria43">
+            <figure><img src="homepage_assets/post-campus-gate.webp" alt="Campus gate and garden"></figure>
+            <figure><img src="homepage_assets/post-campus-building.png" alt="Campus building"></figure>
+            <figure><img src="homepage_assets/post-campus-collage.png" alt="More campus imagery"></figure>
+          </div>
+
+          <div class="stats" data-likes="33"></div>
+        </article>
+
+        <article id="python-study" class="post text-post">
+          <header class="post-header">
+            <svg class="avatar" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.5"></circle>
+              <path d="M5 20c.7-3.1 3.3-5 7-5s6.3 1.9 7 5"></path>
+            </svg>
+            <h3>John316</h3>
+          </header>
+
+          <p class="post-copy">A few of us are meeting at the library to practice Python before the lab quiz. I&#8217;m bringing exercises on loops and lists. If there&#8217;s one problem you got stuck on, bring it along and we can work through it together.</p>
+
+          <div class="stats" data-likes="27"></div>
+        </article>
+
+        <article id="after-the-rain" class="post">
+          <header class="post-header">
+            <svg class="avatar" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.5"></circle>
+              <path d="M5 20c.7-3.1 3.3-5 7-5s6.3 1.9 7 5"></path>
+            </svg>
+            <h3>Aisha08</h3>
+          </header>
+
+          <p class="post-copy">A little campus photo dump from this week. The gardens are looking extra nice after the rain, and we finally found a quiet spot to study between classes.</p>
+
+          <div class="gallery" aria-label="Campus photos from Aisha08">
+            <figure><img src="homepage_assets/post-campus-building.png" alt="Campus building in the afternoon"></figure>
+            <figure><img src="homepage_assets/post-campus-gate.webp" alt="Campus entrance surrounded by greenery"></figure>
+            <figure><img src="homepage_assets/post-campus-collage.png" alt="Campus event collage"></figure>
+          </div>
+
+          <div class="stats" data-likes="48"></div>
+        </article>
+
+        <article id="library-study" class="post text-post">
+          <header class="post-header">
+            <svg class="avatar" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.5"></circle>
+              <path d="M5 20c.7-3.1 3.3-5 7-5s6.3 1.9 7 5"></path>
+            </svg>
+            <h3>Kenji24</h3>
+          </header>
+
+          <div class="post-copy">
+            <p>Reminder for everyone working on group projects: take a short break, stretch, and save a copy of your work before you call it a night. You’ve got this!</p>
+            <p>Our study group is meeting at the library tomorrow afternoon. Bring your notes, a snack, and any questions you want to go over together. See you there, Iskos and Iskas!</p>
+          </div>
+
+          <div class="stats" data-likes="21"></div>
+        </article>
+
+        <article id="campus-corners" class="post">
+          <header class="post-header">
+            <svg class="avatar" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.5"></circle>
+              <path d="M5 20c.7-3.1 3.3-5 7-5s6.3 1.9 7 5"></path>
+            </svg>
+            <h3>Bea17</h3>
+          </header>
+
+          <p class="post-copy">A few favorite corners of campus. What’s your go-to place to unwind after a busy day?</p>
+
+          <div class="gallery" aria-label="Favorite campus spots from Bea17">
+            <figure><img src="homepage_assets/post-campus-gate.webp" alt="Campus gate and garden"></figure>
+            <figure><img src="homepage_assets/post-campus-collage.png" alt="Campus scenes collage"></figure>
+            <figure><img src="homepage_assets/post-campus-building.png" alt="Campus building"></figure>
+          </div>
+
+          <div class="stats" data-likes="36"></div>
+        </article>
+        <article class="post text-post" id="community-post-1">
+          <header class="post-header"><img class="avatar" src="homepage_assets/icon-account.png" alt=""><h3>Nica02</h3></header>
+          <p class="post-copy">I made a one-page guide to the library printers after spending twenty minutes looking for the right queue. If you&#8217;re printing a lab report before class, bring a PDF and check the page size before you send it.</p>
+          <div class="stats" data-likes="4"></div>
+        </article>
+
+        <article class="post text-post" id="community-post-2">
+          <header class="post-header"><img class="avatar" src="homepage_assets/icon-account.png" alt=""><h3>Jules15</h3></header>
+          <p class="post-copy">We picked up three bags of litter around the student center this morning. The next cleanup is shorter and starts by the main gate. If you have spare gloves, please bring them.</p>
+          <div class="stats" data-likes="11"></div>
+        </article>
+
+        <article class="post text-post" id="community-post-3">
+          <header class="post-header"><img class="avatar" src="homepage_assets/icon-account.png" alt=""><h3>Samiko</h3></header>
+          <p class="post-copy">Is anyone taking the afternoon jeep back to Mintal after the film screening? A few of us are going together and can wait by the gate for anyone who hasn&#8217;t tried the route before.</p>
+          <div class="stats" data-likes="18"></div>
+        </article>
+
+        <article class="post text-post" id="community-post-4">
+          <header class="post-header"><img class="avatar" src="homepage_assets/icon-account.png" alt=""><h3>Iya29</h3></header>
+          <p class="post-copy">Our org has a spare folding table after the exhibit. Happy to lend it to another student group this week. Please pick it up before our Thursday meeting so we can clear the hallway.</p>
+          <div class="stats" data-likes="2"></div>
+        </article>
+
+        <article class="post text-post" id="community-post-5">
+          <header class="post-header"><img class="avatar" src="homepage_assets/icon-account.png" alt=""><h3>Rafael18</h3></header>
+          <p class="post-copy">We&#8217;re building a small campus wayfinding app for our class. If you&#8217;ve gotten lost looking for an office or classroom, which sign or map would have helped you?</p>
+          <div class="stats" data-likes="9"></div>
+        </article>
+
+        <article class="post text-post" id="community-post-6">
+          <header class="post-header"><img class="avatar" src="homepage_assets/icon-account.png" alt=""><h3>Tala07</h3></header>
+          <p class="post-copy">First time volunteering at the community garden today. The basil somehow survived the rain, and someone taught me how to reuse empty bottles as seedling pots.</p>
+          <div class="stats" data-likes="16"></div>
+        </article>
+
+        <article class="post text-post" id="community-post-7">
+          <header class="post-header"><img class="avatar" src="homepage_assets/icon-account.png" alt=""><h3>Migs44</h3></header>
+          <p class="post-copy">Anyone up for a beginner badminton session? We&#8217;re playing doubles and taking turns, so you can drop by even if you don&#8217;t have a partner. Bring water and shoes with a good grip.</p>
+          <div class="stats" data-likes="0"></div>
+        </article>
+
+        <article class="post text-post" id="community-post-8">
+          <header class="post-header"><img class="avatar" src="homepage_assets/icon-account.png" alt=""><h3>Luna12</h3></header>
+          <p class="post-copy">Found a blue umbrella near the library entrance. I left it with the front desk. If it&#8217;s yours, they&#8217;ll ask you to describe the keychain attached to the handle.</p>
+          <div class="stats" data-likes="7"></div>
+        </article>
+
+        <article class="post text-post" id="community-post-9">
+          <header class="post-header"><img class="avatar" src="homepage_assets/icon-account.png" alt=""><h3>Paolo21</h3></header>
+          <p class="post-copy">The mock interview group still has two open slots. We&#8217;ll swap roles halfway through and give feedback on each other&#8217;s answers. Bring one question you want to practice.</p>
+          <div class="stats" data-likes="14"></div>
+        </article>
+
+        <article class="post text-post" id="community-post-10">
+          <header class="post-header"><img class="avatar" src="homepage_assets/icon-account.png" alt=""><h3>Aya34</h3></header>
+          <p class="post-copy">We&#8217;re collecting suggestions for a quiet corner at the next org fair. A few people asked for chairs away from the speakers. What else would make it easier to take a break?</p>
+          <div class="stats" data-likes="21"></div>
+        </article>
+      </section>
+    </div>
+  </main>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <h2 id="share-title">Share post</h2>
+    <p id="share-preview"></p>
+    <div class="share-options">
+      <a class="feed-action" id="share-chat" href="iskonektado.html">Send in ISKonektado</a>
+      <button class="feed-action" type="button" id="share-repost">Repost to feed</button>
+      <form method="dialog"><button class="feed-action">Cancel</button></form>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,117 @@
+﻿* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+.profile-page {
+  width: min(1440px, 92vw);
+  min-height: calc(100vh - 36px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, .32);
+  background: rgba(255, 255, 255, .12);
+  box-shadow: 0 24px 48px var(--shadow);
+}
+
+.profile-page .topbar { min-height: 86px; display: flex; align-items: center; }
+.profile-page :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.profile-content {
+  flex: 1;
+  padding: clamp(16px, 3vw, 36px);
+  background: var(--community-surface);
+}
+
+.profile-intro, .profile-settings {
+  border: 1px solid var(--community-border);
+  border-radius: 16px;
+  background: var(--ui-control, white);
+}
+
+.profile-cover {
+  min-height: clamp(120px, 17vw, 220px);
+  border-radius: 15px 15px 0 0;
+  background:
+    linear-gradient(105deg, #481519 0%, rgba(110, 30, 30, .87) 38%, rgba(110, 30, 30, .12) 100%),
+    #6e1e1e url("../homepage_assets/post-campus-building.png") center 45% / cover no-repeat;
+}
+
+.profile-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(12px, 2vw, 22px);
+  padding: 12px clamp(12px, 3vw, 24px) 18px;
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: clamp(66px, 11vw, 116px);
+  aspect-ratio: 1;
+  flex: none;
+  margin-top: -46px;
+  border: 5px solid white;
+  border-radius: 50%;
+  background: var(--maroon);
+}
+
+.profile-avatar img { width: 72%; height: 72%; object-fit: contain; filter: brightness(0) invert(1); }
+.profile-identity h2 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.1; }
+.profile-identity p, .profile-identity blockquote { margin: 5px 0 0; color: var(--ui-muted, #5d4c4c); font-size: .86rem; }
+.profile-identity blockquote { font-style: italic; }
+.profile-identity > div:last-child { min-width: 0; overflow-wrap: anywhere; }
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 290px);
+  align-items: start;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.profile-details {
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 16px;
+  background: var(--maroon);
+  color: var(--ui-accent, var(--maroon));
+}
+
+.profile-details dl, .profile-details dd { margin: 0; }
+.profile-details dl > div + div { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--community-border); }
+.profile-details dt { font-size: 1rem; font-weight: 600; }
+.profile-details dd { margin-top: 4px; color: var(--ui-muted, #5d4c4c); font-size: .9rem; }
+
+.profile-settings { padding: 16px; }
+.profile-settings h2 { margin: 0 0 5px; font-size: 1.35rem; }
+#settings-empty, #profile-feedback, #profile-save-error { color: var(--ui-muted, #5d4c4c); font-size: .875rem; }
+#profile-feedback:empty, #profile-save-error:empty { display: none; }
+.settings-group + .settings-group { margin-top: 12px; border-top: 1px solid var(--community-border); padding-top: 10px; }
+.settings-group h3 { margin: 0 0 4px; font-size: .86rem; }
+.settings-group ul { margin: 0; padding: 0; list-style: none; }
+.settings-group li { margin: 3px 0; color: var(--ui-muted, #685f5f); font-size: .78rem; }
+.settings-group a, .settings-action {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--ui-accent, var(--maroon));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.settings-action { border: 0; background: transparent; font: inherit; cursor: pointer; text-align: left; }
+.settings-dialog h2 { margin: 0 0 16px; }
+.settings-dialog label { display: grid; gap: 4px; margin-bottom: 12px; }
+.settings-dialog .setting-checkbox { display: flex; align-items: baseline; gap: 8px; }
+.settings-dialog #setting-status:empty { display: none; }
+.settings-dialog #blocked-users:empty { display: none; }
+.settings-dialog #blocked-users button { margin-inline-start: 8px; }
+.settings-dialog :is(input, textarea, button) { font: inherit; padding: 8px; border: 1px solid var(--community-border); }
+.settings-dialog textarea { resize: vertical; }
+.settings-dialog button { background: var(--community-accent); color: inherit; cursor: pointer; }
+.settings-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.settings-dialog details { margin-bottom: 12px; }
+.settings-dialog summary { cursor: pointer; }
+
+@media (max-width: 900px) {
+  .profile-page { width: 100%; min-height: 100svh; }
+  .profile-page .topbar { position: relative; min-height: 64px; background: var(--ui-control, rgba(255, 249, 248, .88)); }
+}
+@media (max-width: 720px) {
+  .profile-layout { grid-template-columns: minmax(0, 1fr); }
+}
