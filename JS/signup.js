@@ -6,7 +6,7 @@ const formStatus = document.getElementById('form-status');
 function validatePasswordMatch() {
   confirmPassword.setCustomValidity(
     confirmPassword.value && confirmPassword.value !== password.value
-      ? 'Passwords do not match.'
+      ? interfaceText('Passwords do not match.')
       : ''
   );
 }
@@ -18,7 +18,7 @@ signupForm.addEventListener('submit', (event) => {
   event.preventDefault();
   validatePasswordMatch();
   if (!signupForm.reportValidity()) return;
-  formStatus.textContent = 'Your details are valid. Account creation is not connected yet.';
+  formStatus.textContent = 'Registration is unavailable. Return to Log in and use the sample account.';
 });
 
 signupForm.addEventListener('input', () => {

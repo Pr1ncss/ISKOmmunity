@@ -93,18 +93,6 @@ input, select, button { font: inherit; }
   line-height: 1;
 }
 
-.signup-availability {
-  position: absolute;
-  top: 23%;
-  left: 5.07%;
-  width: min(90%, 34rem);
-  margin: 0;
-}
-.signup-availability a { color: inherit; font-weight: 700; }
-@media (max-width: 900px) {
-  .signup-availability { position: static; width: auto; margin-top: 16px; }
-}
-
 .signup-form {
   position: absolute;
   z-index: 1;

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#871e2f">
-  <meta name="description" content="Check registration availability and find your way to the ISKOmmunity homepage.">
+  <meta name="description" content="Open the ISKOmmunity sign-up form for UP Mindanao students.">
   <title>ISKOmmunity | Sign up</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="CSS/signup.css">
   <script src="JS/interface-language.js" defer></script>
   <script src="JS/site-preferences.js" defer></script>
+  <script src="JS/signup.js" defer></script>
 </head>
 <body class="auth-layout">
   <main class="page auth-page">
@@ -21,7 +22,70 @@
       <p class="tagline">Where iskos meet, connect, grow, and support each other</p>
       <p class="page-title">Sign-Up</p>
 
-      <p class="signup-availability">Account registration is currently unavailable. <a href="homepage.html">Open ISKOmmunity</a>.</p>
+      <form class="signup-form" id="signup-form" method="post">
+        <label class="field field-email">
+          <span class="sr-only">Email</span>
+          <input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+        </label>
+        <label class="field field-username">
+          <span class="sr-only">Username</span>
+          <input name="username" type="text" placeholder="Username" aria-label="Username" autocomplete="username" required>
+        </label>
+
+        <p class="section-title information-title">ISKO Information</p>
+        <label class="field field-campus">
+          <span class="sr-only">UP Campus</span>
+          <select name="campus" aria-label="UP Campus" required>
+            <option value="" selected disabled>UP Campus</option>
+            <option>UP Diliman</option>
+            <option>UP Baguio</option>
+            <option>UP Cebu</option>
+            <option>UP Los Baños</option>
+            <option>UP Manila</option>
+            <option>UP Mindanao</option>
+            <option>UP Open University</option>
+            <option>UP Visayas</option>
+          </select>
+        </label>
+        <label class="field field-status">
+          <span class="sr-only">Undergraduate, Graduate, Doctorate, or Alumni</span>
+          <select name="status" aria-label="Undergraduate, Graduate, Doctorate, or Alumni" required>
+            <option value="" selected disabled>Undergraduate/Graduate/Doctorate/Alumni</option>
+            <option>Undergraduate</option>
+            <option>Graduate</option>
+            <option>Doctorate</option>
+            <option>Alumni</option>
+          </select>
+        </label>
+        <label class="field field-degree">
+          <span class="sr-only">Degree Program</span>
+          <input name="degree" type="text" placeholder="Degree Program" aria-label="Degree Program" required>
+        </label>
+
+        <p class="section-title password-title">Set Password</p>
+        <label class="field field-password">
+          <span class="sr-only">Create Password</span>
+          <input id="password" type="password" placeholder="Create Password" aria-label="Create Password" autocomplete="new-password" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&amp;*?])\S{8,}" title="Use at least 8 characters with uppercase and lowercase letters, a number, a special character, and no spaces." required>
+        </label>
+        <label class="field field-confirm">
+          <span class="sr-only">Confirm Password</span>
+          <input id="confirm-password" type="password" placeholder="Confirm Password" aria-label="Confirm Password" autocomplete="new-password" required>
+        </label>
+
+        <div class="password-requirements" aria-label="Password requirements">
+          <p class="requirements-heading">Password Requirements:</p>
+          <p>- Minimum of 8 characters</p>
+          <p>- At least one uppercase letter (A–Z)</p>
+          <p>- At least one lowercase letter (a–z)</p>
+          <p>- At least one number (0–9)</p>
+          <p>- At least one special character (! @ # $ % ^ &amp; * ?)</p>
+          <p>- No spaces allowed</p>
+          <p>- Avoid using common words or easily guessed patterns</p>
+        </div>
+
+        <button class="signup-submit" type="submit">Create Account</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
 
       <p class="honor">HONOR . EXCELLENCE . SERVICE</p>
       <p class="signoff">One place. Every Isko.</p>

@@ -5,29 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#871e2f">
   <meta name="description" content="Discover ISKOmmunity, a campus hub for connecting, studying, and staying informed.">
-  <title>ISKOmmunity | Welcome</title>
+  <title>ISKOmmunity | Log in</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro&family=Playfair+Display&family=Poppins:wght@400;500;600;700&family=Rampart+One&family=Reenie+Beanie&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="CSS/lisupage.css">
   <script src="JS/interface-language.js" defer></script>
   <script src="JS/site-preferences.js" defer></script>
+  <script src="JS/lisupage.js" defer></script>
 </head>
 <body class="auth-layout">
   <main class="page auth-page">
     <img class="background" src="homepage_assets/signup-background.png" alt="">
-    <section class="login-card" aria-label="Welcome to ISKOmmunity">
+    <section class="login-card" aria-label="ISKOmmunity log-in">
       <p class="welcome">WELCOME</p>
       <p class="welcome-to">TO</p>
       <h1 class="brand">ISKOmmunity</h1>
       <p class="tagline">Where iskos meet, connect, grow, and support each other</p>
 
-      <div class="login-form">
-        <a class="login-submit" href="homepage.html">Open ISKOmmunity</a>
-      </div>
+      <form class="login-form" id="login-form" method="post" aria-label="Log-in fields">
+        <p class="login-heading">Log-in</p>
+        <input aria-label="Email" name="email" type="email" placeholder="Email" autocomplete="email" required>
+        <input aria-label="Password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+        <button class="login-submit" type="submit">Log in</button>
+        <div class="login-links">
+          <button class="forgot" id="forgot-password" type="button">Forgot Password?</button>
+          <button class="forgot" id="show-sample-account" type="button">Sample account</button>
+        </div>
+        <p id="login-status" role="status"></p>
+      </form>
 
       <div class="membership">
         <img src="lisupage_assets/divider.svg" alt="">
+        <p class="join-copy">Not a member yet? Join the Community now!</p>
+        <a class="signup" href="signup.html">Sign-Up</a>
       </div>
 
       <div class="campus-grid" aria-label="University of the Philippines campuses">
@@ -58,5 +69,17 @@
       <p class="signoff">One place. Every Isko.</p>
     </section>
   </main>
+  <dialog id="sample-login" aria-labelledby="sample-login-title">
+    <h2 id="sample-login-title">Sample account</h2>
+    <p id="sample-login-notice" hidden>Password recovery is unavailable. You can use the sample account below.</p>
+    <dl>
+      <dt>Email</dt><dd id="sample-email"></dd>
+      <dt>Password</dt><dd id="sample-password"></dd>
+    </dl>
+    <form method="dialog">
+      <button value="fill">Fill in log-in fields</button>
+      <button value="close">Close</button>
+    </form>
+  </dialog>
 </body>
 </html>
