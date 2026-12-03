@@ -2,6 +2,8 @@
 
 ISKOmmunity is a CMSC 3 web design project for students at the University of the Philippines Mindanao. It brings together campus news, study resources, student organizations, events, and a marketplace.
 
+Look for the Isko wearing a salakot in your browser tab. The same character appears in the welcome animation and on the floating Help button.
+
 ## Run the website
 
 1. Install Git and Python 3 if you do not already have them. Use a GitHub account with access to the repository when cloning it.
@@ -68,6 +70,12 @@ Your Sign-Up username becomes your display name in Sentro and is used on new pos
 3. Use Accessibility Options to reduce motion or strengthen keyboard focus outlines. On the homepage, press Tab and then Enter on Skip to content to move straight to the feed.
 4. Use Data & Storage to download a JSON copy of your browser data. Uploaded files are excluded from this export.
 5. To sign out, open Account settings and select Log out. Select Cancel to stay signed in or Log out to confirm.
+
+### Help Center
+
+1. Select the floating Help button in the bottom-right corner of any main page. You can also open Help Center & FAQs from Settings in Sentro.
+2. Browse the 22 questions grouped by account and preferences, search and community, Ikot Market, and study and planning. Select a question to expand its answer.
+3. The FAQs follow your language preference. To switch between English and Filipino, open Language Selection in Sentro. Select Close or press Escape to return to the page.
 
 ## How the project works
 
