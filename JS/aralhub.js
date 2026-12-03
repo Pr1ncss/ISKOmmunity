@@ -168,8 +168,8 @@ function addMaterialRow(material) {
   row.dataset.searchItem = "";
   const copy = document.createElement("div");
   const author = document.createElement("p");
-  author.className = "listing-meta";
-  author.textContent = "Your material";
+  author.className = material.author ? "listing-meta account-name" : "listing-meta";
+  author.textContent = material.author || "Your material";
   const title = document.createElement("h3");
   title.textContent = material.title;
   const metadata = document.createElement("p");
@@ -249,6 +249,7 @@ shareForm.addEventListener("submit", async (event) => {
     title: title.value.trim(),
     course: course.value.trim(),
     caption: caption.value.trim(),
+    author: readLocalProfile().displayName,
     file: file.files[0],
   };
   if (!material.title || !material.course || !material.file) {

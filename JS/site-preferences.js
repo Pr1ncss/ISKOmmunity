@@ -41,6 +41,16 @@ function applySitePreferences() {
   setInterfaceLanguage(preferences.language);
 }
 
+function applyProfileLabel() {
+  const link = document.querySelector('.site-navigation a[href="sentro.html"]');
+  if (link && readActiveAccountEmail() !== sampleEmail) {
+    const name = readLocalProfile().displayName;
+    const label = interfaceText('Your profile') + ': ' + name;
+    link.title = label;
+    link.setAttribute('aria-label', label);
+  }
+}
+
 function blockedMessagingUsers() {
   const { blockedUsers } = readSitePreferences();
   return Array.isArray(blockedUsers) ? blockedUsers : [];
@@ -54,6 +64,9 @@ if (document.querySelector('.site-navigation a[href="updates.html"][aria-current
   }
 }
 applySitePreferences();
+applyProfileLabel();
+document.addEventListener("interface-language-change", applyProfileLabel);
 window.addEventListener("storage", (event) => {
   if (event.key === sitePreferencesKey || event.key === null) applySitePreferences();
+  if (event.key === localProfileKey() || event.key === null) applyProfileLabel();
 });

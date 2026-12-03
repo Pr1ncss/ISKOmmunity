@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Playfair+Display&family=Rampart+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="CSS/signup.css">
   <script src="JS/interface-language.js" defer></script>
+  <script src="JS/local-accounts.js" defer></script>
   <script src="JS/site-preferences.js" defer></script>
   <script src="JS/signup.js" defer></script>
 </head>
@@ -29,7 +30,7 @@
         </label>
         <label class="field field-username">
           <span class="sr-only">Username</span>
-          <input name="username" type="text" placeholder="Username" aria-label="Username" autocomplete="username" required>
+          <input name="username" type="text" placeholder="Username" aria-label="Username" autocomplete="username" maxlength="48" required>
         </label>
 
         <p class="section-title information-title">ISKO Information</p>
@@ -59,7 +60,7 @@
         </label>
         <label class="field field-degree">
           <span class="sr-only">Degree Program</span>
-          <input name="degree" type="text" placeholder="Degree Program" aria-label="Degree Program" required>
+          <input name="degree" type="text" placeholder="Degree Program" aria-label="Degree Program" maxlength="100" required>
         </label>
 
         <p class="section-title password-title">Set Password</p>

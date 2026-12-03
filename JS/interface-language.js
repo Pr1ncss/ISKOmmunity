@@ -75,11 +75,12 @@ const filipinoLabels = new Map(Object.entries({
   "Couldn't save. Check whether browser storage is enabled.": "Hindi na-save. Tiyaking naka-enable ang imbakan ng browser.",
   "Couldn't save your profile. Check whether browser storage is enabled and try again.": "Hindi na-save ang profile. Tiyaking naka-enable ang imbakan ng browser at subukang muli.",
   "Enter a display name.": "Maglagay ng pangalan para sa profile.",
+  "Enter a username.": "Maglagay ng username.",
   "No settings match your search.": "Walang setting na tumutugma sa hinahanap mo.",
   "Where are my changes saved?": "Saan naka-save ang mga pagbabago ko?",
   "Can I manage my account?": "Maaari ko bang pamahalaan ang account ko?",
   "Profile edits and planner entries are saved in this browser. You can export saved browser settings from Data & Storage before clearing site data.": "Naka-save sa browser na ito ang mga pagbabago sa profile at plano. Maaari mong i-download ang mga naka-save na setting sa Datos at imbakan bago burahin ang datos ng site.",
-  "Account registration, password recovery, and two-factor authentication require a connected account service.": "Kailangan ng nakakonektang serbisyo ng account para sa pagpaparehistro, pagbawi ng password, at pagpapatunay sa dalawang hakbang.",
+  "You can register and log in on this browser. Password recovery and two-factor authentication require a connected account service.": "Maaari kang magparehistro at mag-log in sa browser na ito. Kailangan ng nakakonektang serbisyo ng account para sa pagbawi ng password at pagpapatunay gamit ang dalawang salik.",
   "Password changes require a connected account service.": "Kailangan ng nakakonektang serbisyo ng account para makapagpalit ng password.",
   "Two-factor authentication requires a connected account service.": "Kailangan ng nakakonektang serbisyo ng account para sa pagpapatunay sa dalawang hakbang.",
   "Linking another account requires a connected account service.": "Kailangan ng nakakonektang serbisyo ng account para makapag-ugnay ng isa pang account.",
@@ -259,10 +260,13 @@ const filipinoLabels = new Map(Object.entries({
   "Fill in log-in fields": "Ilagay ang mga detalye sa log-in",
   "Forgot Password?": "Nakalimutan ang password?",
   "Password recovery is unavailable. You can use the sample account below.": "Hindi pa maaaring bawiin ang password. Maaari mong gamitin ang halimbawang account sa ibaba.",
-  "Use the email and password under Sample account.": "Gamitin ang email at password sa Halimbawang account.",
+  "Account created. Enter your password to log in.": "Nagawa na ang account mo. Ilagay ang password para mag-log in.",
+  "This email already has an account. Use a different email or log in.": "May account na ang email na ito. Gumamit ng ibang email o mag-log in.",
+  "The email or password is incorrect.": "Mali ang email o password.",
+  "Could not create the account. Open this site over HTTPS or localhost and allow browser storage.": "Hindi nagawa ang account. Buksan ang site gamit ang HTTPS o localhost at payagan ang pag-save sa browser.",
+  "Could not check this account. Open this site over HTTPS or localhost and allow browser storage.": "Hindi nasuri ang account. Buksan ang site gamit ang HTTPS o localhost at payagan ang pag-save sa browser.",
   "Create Account": "Gumawa ng account",
   "Passwords do not match.": "Hindi magkapareho ang mga password.",
-  "Registration is unavailable. Return to Log in and use the sample account.": "Hindi pa maaaring magparehistro. Bumalik sa log-in at gamitin ang halimbawang account.",
   "WELCOME": "MALIGAYANG PAGDATING",
   "Where iskos meet, connect, grow, and support each other": "Dito nagkikita, nag-uugnayan, umuunlad, at nagtutulungan ang mga Isko",
   "Campus events": "Mga kaganapan sa kampus",
@@ -310,7 +314,7 @@ const originalPageTitle = document.title;
 const localizedNodes = new WeakMap();
 const localizedAttributes = new WeakMap();
 const languageAttributes = ["aria-label", "placeholder", "title"];
-const contentSelector = ".post-copy, .post-header, .comment-bubble, .message, #profile-name, #profile-bio, .repost-card, .listing-copy, .seller-card h3, .seller-card .product-description";
+const contentSelector = ".post-copy, .post-header, .comment-bubble, .message, #profile-name, #profile-bio, .repost-card, .listing-copy, .seller-card h3, .seller-card .product-description, .account-name";
 
 function interfaceText(source) {
   if (interfaceLanguage !== "fil") return source;

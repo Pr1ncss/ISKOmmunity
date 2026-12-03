@@ -17,13 +17,6 @@ for (const article of campusNews.slice(0, 2)) {
 }
 
 const feedKey = "iskommunity.homeInteractions";
-let displayName = "Elliot56";
-try {
-  const storedName = JSON.parse(localStorage.getItem("iskommunity.profile"))?.displayName;
-  if (typeof storedName === "string" && storedName.trim()) displayName = storedName.trim();
-} catch {
-  // Use the sample profile name when storage is unavailable.
-}
 const interactions = new Map();
 try {
   const stored = JSON.parse(localStorage.getItem(feedKey));
@@ -71,7 +64,7 @@ function commentForm(placeholder, buttonLabel, onSubmit) {
     const text = input.value.trim();
     if (!text) return;
     input.value = "";
-    onSubmit({ author: displayName, text, replies: [] });
+    onSubmit({ author: readLocalProfile().displayName, text, replies: [] });
   });
   return { form, input };
 }
@@ -295,7 +288,7 @@ function renderAttachments() {
   }
 }
 
-function renderPersonalPost({ id, text, files = [], repost }, after) {
+function renderPersonalPost({ id, text, files = [], repost, author = readLocalProfile(sampleEmail).displayName }, after) {
   const post = document.createElement("article");
   post.className = "post text-post personal-post";
   post.id = id;
@@ -304,7 +297,7 @@ function renderPersonalPost({ id, text, files = [], repost }, after) {
   avatar.className = "avatar";
   avatar.src = "homepage_assets/icon-account.png";
   avatar.alt = "";
-  header.append(avatar, createTextElement("h3", displayName));
+  header.append(avatar, createTextElement("h3", author));
   const stats = createTextElement("div", "", "stats");
   stats.dataset.likes = "0";
   post.append(header);
@@ -382,7 +375,7 @@ document.getElementById("share-repost").addEventListener("click", async () => {
   currentShare = undefined;
   shareDialog.close();
   await initialPosts;
-  const post = { id: "my-post-" + crypto.randomUUID(), text: "", repost, createdAt: Date.now() };
+  const post = { id: "my-post-" + crypto.randomUUID(), text: "", repost, author: readLocalProfile().displayName, createdAt: Date.now() };
   const saved = saveTextPost(post);
   const card = renderPersonalPost(post, composerLauncher);
   showPostStatus(saved ? "Reposted to your feed." : "Reposted for this session.");
@@ -409,7 +402,7 @@ composer.addEventListener("submit", async (event) => {
     postInput.focus();
     return;
   }
-  const post = { id: "my-post-" + crypto.randomUUID(), text, files, createdAt: Date.now() };
+  const post = { id: "my-post-" + crypto.randomUUID(), text, files, author: readLocalProfile().displayName, createdAt: Date.now() };
   publishButton.disabled = attachButton.disabled = true;
   postInput.readOnly = true;
   renderAttachments();

@@ -133,6 +133,11 @@ function renderChat() {
     row.className = "message-row outgoing";
     const bubble = document.createElement("div");
     bubble.className = "message sent-message";
+    if (entry.author) {
+      const author = document.createElement("strong");
+      author.textContent = entry.author;
+      bubble.append(author);
+    }
     if (entry.text) {
       const text = document.createElement("p");
       text.textContent = entry.text;
@@ -175,7 +180,7 @@ function recordMessage(text, post = null) {
   const contact = current.hash.slice(1);
   if (blockedMessagingUsers().includes(contact)) return;
   const history = Array.isArray(log[contact]) ? log[contact] : [];
-  log[contact] = [...history, { text, post }];
+  log[contact] = [...history, { text, post, author: readLocalProfile().displayName }];
   try {
     localStorage.setItem(storageKey, JSON.stringify(log));
   } catch {

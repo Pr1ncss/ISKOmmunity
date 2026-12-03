@@ -10,7 +10,7 @@ const nameInput = profileForm.elements.namedItem("displayName");
 const bioInput = profileForm.elements.namedItem("bio");
 const feedback = document.getElementById("profile-feedback");
 const saveError = document.getElementById("profile-save-error");
-const profileKey = "iskommunity.profile";
+const profileKey = localProfileKey();
 const settingsDialog = document.getElementById("settings-dialog");
 const settingTitle = document.getElementById("setting-title");
 const settingContent = document.getElementById("setting-content");
@@ -39,15 +39,13 @@ function renderProfile({ displayName, bio }) {
   applyProfilePrivacy();
 }
 
-try {
-  const saved = JSON.parse(localStorage.getItem(profileKey));
-  if (typeof saved?.displayName === "string" && saved.displayName.trim() && typeof saved.bio === "string") {
-    renderProfile(saved);
-  }
-} catch {
-  // The sample profile is available when storage is unavailable.
+const initialProfile = readLocalProfile();
+renderProfile(initialProfile);
+if (readActiveAccountEmail() !== sampleEmail) {
+  const education = document.getElementById("profile-education");
+  education.textContent = initialProfile.education || "";
+  education.hidden = !initialProfile.education;
 }
-applyProfilePrivacy();
 window.addEventListener("storage", (event) => {
   if (event.key === sitePreferencesKey || event.key === null) applyProfilePrivacy();
   if (event.key === organizationMembershipKey || event.key === null) renderProfileOrganizations();
@@ -104,7 +102,9 @@ function downloadBrowserData() {
   try {
     for (let index = 0; index < localStorage.length; index += 1) {
       const key = localStorage.key(index);
-      if (key?.startsWith("iskommunity.")) data[key] = localStorage.getItem(key);
+      if (key?.startsWith("iskommunity.") && !key.startsWith("iskommunity.account.")) {
+        data[key] = localStorage.getItem(key);
+      }
     }
   } catch {
     settingStatus.textContent = "Browser data is currently unavailable.";
@@ -173,6 +173,7 @@ profileForm.addEventListener("submit", (event) => {
     return;
   }
   renderProfile(profile);
+  applyProfileLabel();
   profileDialog.close();
   feedback.textContent = "Profile saved.";
 });

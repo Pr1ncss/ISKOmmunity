@@ -61,8 +61,7 @@ body {
 .welcome-to,
 .brand,
 .tagline,
-.login-form,
-.membership,
+.login-panel,
 .campus,
 .honor,
 .signoff {
@@ -109,11 +108,16 @@ body {
   white-space: nowrap;
 }
 
-.login-form {
+.login-panel {
   top: 35.645%;
-  left: 13.194%;
+  left: 10.972%;
+  width: 37.222%;
+}
+
+.login-form {
   display: grid;
-  width: 33.542%;
+  width: 90.1%;
+  margin-inline: auto;
   gap: 0.45cqw;
 }
 
@@ -189,9 +193,7 @@ body {
 .dark-theme #sample-login { background: #211a1e; color: #ffb5bf; }
 
 .membership {
-  top: 56%;
-  left: 10.972%;
-  width: 37.222%;
+  margin-top: 1.1cqw;
   text-align: center;
 }
 
@@ -347,8 +349,7 @@ body {
   .welcome-to,
   .brand,
   .tagline,
-  .login-form,
-  .membership,
+  .login-panel,
   .campus,
   .honor,
   .signoff {
@@ -393,6 +394,7 @@ body {
 
   .login-form {
     display: grid;
+    width: 100%;
     gap: 8px;
     margin-top: 28px;
   }

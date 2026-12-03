@@ -221,6 +221,9 @@ function renderListings() {
     card.querySelector(".product-description").textContent = listing.description;
     card.querySelector(".product-price").textContent = price(listing.cents);
     card.querySelector(".listing-condition").textContent = listing.sold ? "Sold" : conditionLabels[listing.condition];
+    const seller = card.querySelector(".seller-name");
+    seller.textContent = listing.seller || "";
+    seller.hidden = !listing.seller;
     if (/^data:image\/(jpeg|png|webp);base64,/.test(listing.photo || "")) {
       const photo = card.querySelector(".product-photo");
       photo.querySelector("img").src = listing.photo;
@@ -325,6 +328,7 @@ sellForm.addEventListener("submit", async (event) => {
         id: existing?.id ?? Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-"),
         name, cents, condition, description,
         photo: photo ?? (removePhoto ? null : existing?.photo ?? null),
+        seller: existing ? existing.seller : readLocalProfile().displayName,
         sold: existing?.sold ?? false
       };
       return existing ? entries.map((entry) => entry.id === editingId ? listing : entry) : [listing, ...entries];

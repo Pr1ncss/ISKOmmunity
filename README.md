@@ -18,6 +18,10 @@ python -m http.server 8000
 
 If your terminal does not recognize python, use py on Windows or python3 on macOS or Linux.
 
+To create your own local account, select Sign-Up, fill out the form, and select Create Account. The site returns you to Log-in with your email filled in. Enter the password you chose and select Log in. Use the same browser and site address as when you signed up.
+
+Your Sign-Up username becomes your display name in Sentro and is used on new posts, comments, messages, Aral Hub uploads, and market listings. Update your name under Edit profile to change how it appears on future activity.
+
 ## How to use the website
 
 ### Home and Campus Press
@@ -69,4 +73,4 @@ ISKOmmunity uses HTML, CSS, and JavaScript and runs directly in the browser. The
 
 The site saves settings, planner entries, memberships, marketplace listings, and conversations in the browser you use. Uploaded Aral Hub resources and feed attachments use IndexedDB. Use the same browser profile and site address to see your saved changes.
 
-The site includes sample campus content. Account registration, message delivery between users, listings shared across devices, and online checkout require a backend.
+The site includes sample campus content. Sign-up and password checks run in the current browser. Shared accounts, access control for pages, message delivery between users, listings shared across devices, and online checkout require a backend.
