@@ -11,22 +11,20 @@
   <script src="JS/interface-language.js" defer></script>
   <script src="JS/local-accounts.js" defer></script>
   <script src="JS/site-preferences.js" defer></script>
-  <script src="JS/updates.js" defer></script>
+  <script src="JS/campus-news.js" defer></script>
+  <script src="JS/market-products.js" defer></script>
+  <script src="JS/homepage-search.js" defer></script>
 </head>
 <body>
   <div class="updates-page">
       <header class="topbar site-header">
         <a class="site-wordmark" href="homepage.html">ISKOmmunity</a>
         <form class="site-search" role="search">
-          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
+          <button type="submit" aria-label="Search the website"><svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
             <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="2"></circle>
             <path d="m15.4 15.4 4.1 4.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
-          </svg>
-          <input type="search" aria-label="Search UPdates" placeholder="Search UPdates" id="header-search">
-          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" fill="currentColor"></path>
-            <path d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V21m-3 0h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
-          </svg>
+          </svg></button>
+          <input id="header-search" type="search" aria-label="Search the website" placeholder="Search" autocomplete="off" aria-controls="home-search-results">
         </form>
         <nav class="site-navigation" aria-label="Main navigation">
           <a class="site-home" href="homepage.html" aria-label="Home">
@@ -60,7 +58,7 @@
             <h2>SPARCS added an event.</h2>
             <article class="event-preview" aria-labelledby="workshop-title">
               <h3 id="workshop-title">Python Workshop</h3>
-              <p><time datetime="2026-10-14">October 14, 2026</time></p>
+              <p><time datetime="2026-12-14">December 14, 2026</time></p>
               <p>Learn how to use Python to turn your ideas into working projects.</p>
               <ul>
                 <li>Open to all SPARCS members</li>
@@ -91,11 +89,10 @@
           <a class="update-icon" href="aralhub.html" aria-label="Open Aral Hub"><img src="homepage_assets/icon-stories.png" alt=""></a>
           <div>
             <h2>The selected tutor is reviewing your peer-tutoring request.</h2>
-            <p>Expected result by <time datetime="2026-09-21T07:00">September 21, 2026 at 7:00 AM</time>.</p>
+            <p>Expected result by <time datetime="2026-12-03T07:00">December 3, 2026 at 7:00 AM</time>.</p>
           </div>
         </li>
       </ul>
-      <p class="updates-empty" role="status" hidden>No updates match your search.</p>
     </main>
   </div>
 </body>

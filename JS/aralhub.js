@@ -1,5 +1,5 @@
-﻿const search = document.getElementById("header-search");
-const searchStatus = document.getElementById("hub-search-status");
+const materialQuery = new URLSearchParams(location.search).get("material");
+document.getElementById("show-all-materials").hidden = !materialQuery;
 const shareToggle = document.getElementById("share-toggle");
 const shareForm = document.getElementById("share-form");
 const materialDialog = document.getElementById("material-composer-dialog");
@@ -51,34 +51,22 @@ function matchesTerms(text, terms) {
   return terms.every((term) => words.some((word) => word.startsWith(term)));
 }
 
+function listingMatches(item, terms) {
+  const text = Array.from(item.querySelectorAll("h3, p, a, button"), (part) => part.textContent).join(" ");
+  return (terms.length > 0 || !item.hasAttribute("data-search-only")) && matchesTerms(text, terms);
+}
+
 function filterListings() {
-  const query = searchTerms(search.value);
-  const localQueries = new Map();
-  for (const directory of directories) {
-    const terms = searchTerms(directory.input.value);
-    for (const item of directory.items) localQueries.set(item, terms);
-  }
-  let matches = 0;
-
-  document.querySelectorAll("[data-search-item]").forEach((item) => {
-    const terms = [...query, ...(localQueries.get(item) || [])];
-    item.hidden = (!terms.length && item.hasAttribute("data-search-only"))
-      || !matchesTerms(item.textContent, terms);
-    if (!item.hidden) matches += 1;
-  });
-
-  searchStatus.hidden = !query.length;
-  searchStatus.textContent = matches === 0
-    ? "No materials, study groups, or tutors match your search."
-    : matches + (matches === 1 ? " result" : " results");
-
+  const materialTerms = searchTerms(materialQuery || "");
+  for (const item of materialList.children) item.hidden = !listingMatches(item, materialTerms);
   for (const directory of directories) {
     const { input, items, status, navigation, previous, next } = directory;
-    const results = items.filter((item) => !item.hidden);
+    const terms = searchTerms(input.value);
+    const results = items.filter((item) => listingMatches(item, terms));
     const count = results.length;
     directory.page = Math.max(0, Math.min(directory.page, count - 1));
-    results.forEach((item, index) => { item.hidden = index !== directory.page; });
-    status.hidden = !query.length && !searchTerms(input.value).length;
+    for (const item of items) item.hidden = item !== results[directory.page];
+    status.hidden = !terms.length;
     status.textContent = count === 0 ? "No matching listings." : `Result ${directory.page + 1} of ${count}`;
     navigation.hidden = count <= 1;
     previous.disabled = directory.page === 0;
@@ -86,20 +74,12 @@ function filterListings() {
   }
 }
 
-search.addEventListener("input", () => {
-  directories.forEach((directory) => { directory.page = 0; });
-  filterListings();
-});
 for (const directory of directories) {
   directory.input.addEventListener("input", () => {
     directory.page = 0;
     filterListings();
   });
 }
-search.form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  filterListings();
-});
 
 shareToggle.addEventListener("click", () => materialDialog.showModal());
 materialDialog.querySelector(".post-dialog-close").addEventListener("click", () => materialDialog.close());

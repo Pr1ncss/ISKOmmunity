@@ -1,123 +1,57 @@
 (() => {
-  const monthSelect = document.querySelector("#month-select");
-  const yearSelect = document.querySelector("#year-select");
-  const calendarGrid = document.querySelector("#calendar-grid");
-  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  let selectedDate = new Date(2026, 8, 21);
-  let rangeStart = new Date(2026, 8, 21);
-  let rangeEnd = new Date(2026, 8, 23);
+  const calendar = document.getElementById("calendar-grid");
+  const dateLabel = document.getElementById("today-date");
+  const manilaDate = new Intl.DateTimeFormat("en-PH", {
+    timeZone: "Asia/Manila", year: "numeric", month: "numeric", day: "numeric"
+  });
+  let lastRender;
 
-  for (let year = 2020; year <= 2035; year += 1) {
-    const option = document.createElement("option");
-    option.value = String(year);
-    option.textContent = String(year);
-    if (year === selectedDate.getFullYear()) option.selected = true;
-    yearSelect.append(option);
+  function renderCalendar() {
+    const parts = Object.fromEntries(manilaDate.formatToParts(new Date()).map(({ type, value }) => [type, Number(value)]));
+    const date = new Date(Date.UTC(parts.year, parts.month - 1, parts.day));
+    const locale = document.documentElement.lang === "fil" ? "fil-PH" : "en-PH";
+    const key = date.toISOString().slice(0, 10);
+    if (lastRender === key + locale) return;
+    lastRender = key + locale;
+    dateLabel.dateTime = key;
+    dateLabel.textContent = new Intl.DateTimeFormat(locale, { dateStyle: "full", timeZone: "UTC" }).format(date);
+    calendar.caption.textContent = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(date);
+
+    const head = document.createElement("tr");
+    const weekdays = locale === "fil-PH" ? ["Li", "Lu", "Ma", "Mi", "Hu", "Bi", "Sa"] : ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+    for (const name of weekdays) {
+      const cell = document.createElement("th");
+      cell.scope = "col";
+      cell.textContent = name;
+      head.append(cell);
+    }
+    calendar.tHead.replaceChildren(head);
+
+    const first = new Date(Date.UTC(parts.year, parts.month - 1, 1)).getUTCDay();
+    const days = new Date(Date.UTC(parts.year, parts.month, 0)).getUTCDate();
+    const rows = [];
+    for (let index = 0; index < Math.ceil((first + days) / 7); index += 1) {
+      const row = document.createElement("tr");
+      for (let column = 0; column < 7; column += 1) {
+        const day = index * 7 + column - first + 1;
+        const cell = document.createElement("td");
+        if (day >= 1 && day <= days) cell.textContent = day;
+        if (day === parts.day) cell.setAttribute("aria-current", "date");
+        row.append(cell);
+      }
+      rows.push(row);
+    }
+    calendar.tBodies[0].replaceChildren(...rows);
   }
 
-  const setYear = (year) => {
-    const value = String(year);
-    if (!Array.from(yearSelect.options).some((option) => option.value === value)) {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = value;
-      yearSelect.append(option);
-    }
-    yearSelect.value = value;
-  };
-
-  const renderCalendar = () => {
-    const month = Number(monthSelect.value);
-    const year = Number(yearSelect.value);
-    const filipino = document.documentElement.lang === "fil";
-    const locale = filipino ? "fil-PH" : "en-PH";
-    const monthShort = new Intl.DateTimeFormat(locale, { month: "short" });
-    const monthYear = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" });
-    const dateLabel = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
-    for (const option of monthSelect.options) {
-      const index = Number(option.value);
-      option.textContent = filipino ? monthShort.format(new Date(year, index, 1)) : monthNames[index];
-    }
-    const firstWeekday = new Date(year, month, 1).getDay();
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const visibleMonth = monthYear.format(new Date(year, month, 1));
-    document.querySelector(".calendar").setAttribute("aria-label", filipino ? "Kalendaryo ng " + visibleMonth : visibleMonth + " calendar");
-    calendarGrid.replaceChildren();
-
-    const weekdays = filipino ? ["Li", "Lu", "Ma", "Mi", "Hu", "Bi", "Sa"] : ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
-    weekdays.forEach((weekday) => {
-      const label = document.createElement("span");
-      label.className = "weekday";
-      label.setAttribute("role", "columnheader");
-      label.textContent = weekday;
-      calendarGrid.append(label);
-    });
-
-    const totalCells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
-    for (let index = 0; index < totalCells; index += 1) {
-      const offset = index - firstWeekday + 1;
-      const dayDate = new Date(year, month, offset);
-      const isCurrentMonth = offset > 0 && offset <= daysInMonth;
-      if (offset <= 0) {
-        const emptyCell = document.createElement("span");
-        emptyCell.className = "calendar-day outside-month";
-        emptyCell.setAttribute("role", "gridcell");
-        emptyCell.setAttribute("aria-hidden", "true");
-        calendarGrid.append(emptyCell);
-        continue;
-      }
-      const dayNumber = isCurrentMonth ? offset : offset - daysInMonth;
-      const button = document.createElement("button");
-      const timestamp = new Date(year, month, offset).setHours(0, 0, 0, 0);
-      const startTimestamp = rangeStart.getTime();
-      const endTimestamp = rangeEnd.getTime();
-      const selectedTimestamp = selectedDate.getTime();
-      button.type = "button";
-      button.className = "calendar-day";
-      button.setAttribute("role", "gridcell");
-      button.textContent = String(dayNumber);
-      if (!isCurrentMonth) button.classList.add("outside-month");
-      if (timestamp >= startTimestamp && timestamp <= endTimestamp && isCurrentMonth) button.classList.add("in-range");
-      if (isCurrentMonth && (timestamp === startTimestamp || timestamp === endTimestamp)) {
-        button.classList.add("range-endpoint");
-      }
-      if (timestamp === selectedTimestamp) {
-        button.classList.add("selected");
-        button.setAttribute("aria-pressed", "true");
-      } else {
-        button.setAttribute("aria-pressed", "false");
-      }
-      button.setAttribute("aria-label", dateLabel.format(dayDate));
-      button.addEventListener("click", () => {
-        if (!isCurrentMonth) {
-          monthSelect.value = String(dayDate.getMonth());
-          setYear(dayDate.getFullYear());
-        }
-        selectedDate = new Date(dayDate.getFullYear(), dayDate.getMonth(), dayDate.getDate());
-        rangeStart = selectedDate;
-        rangeEnd = selectedDate;
-        renderCalendar();
-      });
-      calendarGrid.append(button);
-    }
-  };
-
-  const changeMonth = (amount) => {
-    const date = new Date(Number(yearSelect.value), Number(monthSelect.value) + amount, 1);
-    monthSelect.value = String(date.getMonth());
-    setYear(date.getFullYear());
-    renderCalendar();
-  };
-
-  document.querySelector("#previous-month").addEventListener("click", () => changeMonth(-1));
-  document.querySelector("#next-month").addEventListener("click", () => changeMonth(1));
-  monthSelect.addEventListener("change", renderCalendar);
-  yearSelect.addEventListener("change", renderCalendar);
-  document.addEventListener("interface-language-change", renderCalendar);
   renderCalendar();
+  document.addEventListener("interface-language-change", renderCalendar);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) renderCalendar(); });
+  window.addEventListener("pageshow", renderCalendar);
+  setInterval(renderCalendar, 30000);
 })();
 
-const eventSearch = document.getElementById("header-search");
+const eventSearch = document.getElementById("section-search");
 const eventSearchStatus = document.getElementById("event-search-status");
 const eventDays = document.querySelectorAll(".agenda .day");
 function filterEvents() {
@@ -212,9 +146,9 @@ taskForm.addEventListener("submit", (event) => {
 
 const classKey = "iskommunity.classSchedule";
 const classes = loadPlannerList(classKey, [
-  { name: "Introduction to Programming", date: "2026-09-21", start: "09:00", end: "10:30" },
-  { name: "Business Communication", date: "2026-09-21", start: "13:00", end: "14:30" },
-  { name: "Engineering Mathematics", date: "2026-09-21", start: "15:00", end: "16:30" }
+  { name: "Introduction to Programming", date: "2026-12-03", start: "09:00", end: "10:30" },
+  { name: "Business Communication", date: "2026-12-03", start: "13:00", end: "14:30" },
+  { name: "Engineering Mathematics", date: "2026-12-03", start: "15:00", end: "16:30" }
 ]);
 const classList = document.querySelector(".class-list");
 const classTemplate = document.querySelector("#class-template");

@@ -47,6 +47,7 @@ loginForm.addEventListener('submit', async (event) => {
   try {
     if (await verifyLocalAccount(loginEmail.value, loginPassword.value)) {
       sessionStorage.setItem(activeAccountKey, normalizeAccountEmail(loginEmail.value));
+      sessionStorage.setItem('iskommunity.loginTransition', '1');
       window.location.href = 'homepage.html';
       return;
     }

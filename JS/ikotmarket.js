@@ -1,23 +1,10 @@
-const products = [
-  { name: "RGB Mechanical Keyboard", cents: 44999, rating: 4, description: "Responsive mechanical keys with customizable RGB lighting for comfortable gaming." },
-  { name: "Turbo Mini Fan", cents: 15999, rating: 4, description: "Rechargeable handheld fan with multiple airflow settings and a compact design." },
-  { name: "Wireless Earbuds Pro", cents: 11999, rating: 4, description: "Compact Bluetooth earbuds with clear stereo sound, noise reduction, and a portable charging case." },
-  { name: "Mini Photo Printer", cents: 51999, rating: 5, description: "Pocket-sized Bluetooth printer for photos and stickers straight from your phone." },
-  { name: "Smart Key Organizer", cents: 17999, rating: 5, description: "Slim key holder with smart tracking to help find misplaced keys using your phone." },
-  { name: "Rechargeable Mini Screwdriver", cents: 23999, rating: 5, description: "Compact USB-C electric screwdriver with interchangeable bits for quick repairs." },
-  { name: "Casio Scientific Calculator", cents: 65000, rating: 5, description: "Casio fx-991ES for math and science coursework.", image: "scientific-calculator.jpg" },
-  { name: "Logitech Wireless Mouse", cents: 35000, rating: 4, description: "Compact M185 mouse for a laptop or desktop.", image: "wireless-mouse.jpg" },
-  { name: "SanDisk USB Flash Drive", cents: 15000, rating: 4, description: "Portable storage for notes and project files.", image: "usb-flash-drive.jpg" },
-  { name: "Black Campus Backpack", cents: 45000, rating: 4, description: "An everyday bag for books and class essentials.", image: "campus-backpack.jpg" },
-  { name: "Sony Wired Headphones", cents: 180000, rating: 5, description: "Over-ear MDR-7506 headphones for editing and listening.", image: "wired-headphones.jpg" },
-  { name: "3×3 Puzzle Cube", cents: 12000, rating: 4, description: "A classic cube for practicing solves between classes.", image: "puzzle-cube.jpg" },
-];
+const products = marketProducts;
 
 const formatPrice = new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" });
 const price = (cents) => formatPrice.format(cents / 100);
 const byId = (id) => document.getElementById(id);
 
-const searches = [byId("header-search"), byId("product-search")];
+const productSearch = byId("product-search");
 const savedToggle = byId("saved-toggle");
 const cartDialog = byId("cart-dialog");
 const cartItems = byId("cart-items");
@@ -36,13 +23,17 @@ const cart = new Map(
   products.map((_, index) => [index, state.cart?.[index]])
     .filter(([, quantity]) => Number.isSafeInteger(quantity) && quantity > 0)
 );
+const selected = new Set();
+let orders = Array.isArray(state.orders) ? state.orders : [];
+let buyNowIndex = null;
 let savedOnly = false;
 
-function persist() {
+function persist(nextCart = cart, nextOrders = orders) {
   try {
-    localStorage.setItem(storageKey, JSON.stringify({ saved: [...saved], cart: Object.fromEntries(cart) }));
+    localStorage.setItem(storageKey, JSON.stringify({ saved: [...saved], cart: Object.fromEntries(nextCart), orders: nextOrders }));
+    return true;
   } catch {
-    // Keep the current session usable if saving fails.
+    return false;
   }
 }
 
@@ -60,6 +51,7 @@ function addToCart(index) {
 
 const cards = products.map((product, index) => {
   const card = byId("product-template").content.firstElementChild.cloneNode(true);
+  card.id = "product-" + index;
   const photo = card.querySelector(".product-photo");
   if (product.image) {
     const image = document.createElement("img");
@@ -103,8 +95,7 @@ const cards = products.map((product, index) => {
   addButton.setAttribute("aria-label", "Add " + product.name + " to cart");
   addButton.addEventListener("click", () => addToCart(index));
   card.querySelector(".buy-product").addEventListener("click", () => {
-    addToCart(index);
-    openCart();
+    openCart(index);
   });
 
   byId(index >= 3 && index < 6 ? "recent" : "featured").append(card);
@@ -112,7 +103,7 @@ const cards = products.map((product, index) => {
 });
 
 function filterProducts() {
-  const query = searches[1].value.trim().toLowerCase();
+  const query = productSearch.value.trim().toLowerCase();
   cards.forEach((card, index) => {
     const { name, description } = products[index];
     card.hidden = (savedOnly && !saved.has(index)) ||
@@ -134,22 +125,57 @@ function filterProducts() {
   empty.textContent = savedOnly && !query ? "You haven't saved any products yet." : "No products match your search.";
 }
 
+function checkoutItems() {
+  if (buyNowIndex !== null) return [[buyNowIndex, 1]];
+  return [...cart].filter(([index]) => selected.has(index));
+}
+
+function updateCheckoutTotal() {
+  const items = checkoutItems();
+  const total = items.reduce((sum, [index, quantity]) => sum + products[index].cents * quantity, 0);
+  byId("cart-total").textContent = buyNowIndex === null && !cart.size
+    ? "Your cart is empty."
+    : interfaceText("Order total") + " " + price(total);
+  byId("place-order").disabled = items.length === 0;
+}
+
 function renderCart() {
   cartItems.replaceChildren();
-  let total = 0;
-  for (const [index, quantity] of cart) {
+  const cartMode = buyNowIndex === null;
+  const entries = cartMode ? [...cart] : checkoutItems();
+  byId("cart-title").textContent = cartMode ? "Your cart" : "Buy now";
+  byId("checkout-note").textContent = cartMode
+    ? "Select the items you want to order. Orders are recorded in this browser."
+    : "Review this item before placing your order. Orders are recorded in this browser.";
+  for (const [index, quantity] of entries) {
     const product = products[index];
     const lineTotal = product.cents * quantity;
-    total += lineTotal;
     const row = document.createElement("li");
-    const label = document.createElement("span");
-    label.textContent = product.name + " × " + quantity + " · " + price(lineTotal);
+    const label = document.createElement(cartMode ? "label" : "span");
+    const description = document.createElement("span");
+    description.textContent = product.name + " × " + quantity + " · " + price(lineTotal);
+    if (!cartMode) {
+      label.append(description);
+      row.append(label);
+      cartItems.append(row);
+      continue;
+    }
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = selected.has(index);
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) selected.add(index);
+      else selected.delete(index);
+      updateCheckoutTotal();
+    });
+    label.append(checkbox, description);
     const remove = document.createElement("button");
     remove.type = "button";
     remove.textContent = "Remove";
     remove.setAttribute("aria-label", "Remove " + product.name + " from cart");
     remove.addEventListener("click", () => {
       cart.delete(index);
+      selected.delete(index);
       persist();
       updateCounts();
       renderCart();
@@ -158,32 +184,63 @@ function renderCart() {
     row.append(label, remove);
     cartItems.append(row);
   }
-  byId("cart-total").textContent = cart.size ? "Subtotal " + price(total) : "Your cart is empty.";
+  updateCheckoutTotal();
+  byId("order-history").hidden = !orders.length;
+  const history = byId("past-orders");
+  history.replaceChildren();
+  for (const { items, total } of orders) {
+    const row = document.createElement("li");
+    row.textContent = items.map(({ name, quantity }) => name + " × " + quantity).join(", ") + " · " + price(total);
+    history.append(row);
+  }
 }
 
-function openCart() {
+function openCart(index = null) {
+  buyNowIndex = index;
+  byId("order-status").textContent = "";
   renderCart();
   cartDialog.showModal();
 }
 
-searches.forEach((input) => {
-  input.addEventListener("input", () => {
-    searches.forEach((other) => { other.value = input.value; });
-    filterProducts();
+byId("place-order").addEventListener("click", () => {
+  const entries = checkoutItems();
+  if (!entries.length) return;
+  const nextCart = new Map(cart);
+  const items = entries.map(([index, quantity]) => {
+    const remaining = (nextCart.get(index) || 0) - quantity;
+    if (remaining > 0) nextCart.set(index, remaining);
+    else nextCart.delete(index);
+    return { name: products[index].name, quantity, cents: products[index].cents };
   });
+  const total = items.reduce((sum, item) => sum + item.cents * item.quantity, 0);
+  const nextOrders = [{ items, total, placedAt: Date.now() }, ...orders];
+  const notice = byId("order-status");
+  if (!persist(nextCart, nextOrders)) {
+    notice.textContent = "The order could not be saved. Your cart is unchanged.";
+    return;
+  }
+  cart.clear();
+  for (const [index, quantity] of nextCart) cart.set(index, quantity);
+  for (const [index] of entries) selected.delete(index);
+  orders = nextOrders;
+  buyNowIndex = null;
+  updateCounts();
+  renderCart();
+  notice.textContent = "Order placed. Your saved items are still available.";
+  cartDialog.querySelector("button").focus();
 });
+
+productSearch.addEventListener("input", filterProducts);
 
 savedToggle.addEventListener("click", () => {
   savedOnly = !savedOnly;
   savedToggle.setAttribute("aria-pressed", String(savedOnly));
   filterProducts();
 });
-byId("cart-toggle").addEventListener("click", openCart);
+byId("cart-toggle").addEventListener("click", () => openCart());
+document.addEventListener("interface-language-change", () => { if (cartDialog.open) updateCheckoutTotal(); });
 updateCounts();
 
-document.getElementById("header-search").form.addEventListener("submit", (event) => {
-  event.preventDefault();
-});
 
 const listingsKey = "iskommunity.marketListings";
 const sellDialog = byId("sell-dialog");
@@ -217,6 +274,7 @@ function renderListings() {
   grid.replaceChildren();
   for (const listing of listings) {
     const card = byId("seller-template").content.firstElementChild.cloneNode(true);
+    card.id = "listing-" + listing.id;
     card.querySelector("h3").textContent = listing.name;
     card.querySelector(".product-description").textContent = listing.description;
     card.querySelector(".product-price").textContent = price(listing.cents);
@@ -335,7 +393,7 @@ sellForm.addEventListener("submit", async (event) => {
     });
     status.textContent = editingId ? "Listing saved." : "Listing published.";
     if (!editingId) {
-      searches.forEach((input) => { input.value = ""; });
+      productSearch.value = "";
       savedOnly = false;
       savedToggle.setAttribute("aria-pressed", "false");
       filterProducts();
@@ -353,3 +411,10 @@ window.addEventListener("storage", (event) => {
   if (event.key === listingsKey || event.key === null) renderListings();
 });
 renderListings();
+
+function scrollToMarketResult() {
+  const hash = location.hash.slice(1);
+  if (/^(product-\d+|listing-[\d-]+)$/.test(hash)) byId(hash)?.scrollIntoView({ block: "nearest" });
+}
+window.addEventListener("hashchange", scrollToMarketResult);
+scrollToMarketResult();

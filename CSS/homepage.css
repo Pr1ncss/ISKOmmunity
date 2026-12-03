@@ -718,35 +718,37 @@ button, input {
 
 .page-shell > .site-header { z-index: 2; }
 .page-shell > .content { z-index: 0; }
-.site-header .site-search { position: relative; }
-.home-search-results[hidden] { display: none; }
-.home-search-results {
-  position: absolute;
-  z-index: 10;
-  top: calc(100% + 8px);
-  inset-inline: 0;
-  min-width: min(280px, 70vw);
-  max-height: min(50vh, 380px);
-  overflow: auto;
-  padding: 8px;
-  border: 1px solid var(--community-border);
-  border-radius: 12px;
-  background: var(--ui-control, white);
-  box-shadow: 0 8px 22px var(--shadow);
-  color: var(--ui-text, #32191a);
-}
-#home-search-status { margin: 4px 8px; font-size: .8rem; }
-#home-search-list { list-style: none; margin: 0; padding: 0; }
-#home-search-list a {
+.login-transition { display: none; }
+.show-login-transition .login-transition {
+  position: fixed;
+  z-index: 110;
+  inset: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 3px 8px;
-  padding: 8px;
-  border-radius: 6px;
-  color: inherit;
-  font-size: .85rem;
-  text-decoration: none;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 20px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 38%, #9c3548, #521424 75%);
+  color: #fff5e8;
+  animation: login-reveal 2.8s ease both;
 }
-#home-search-list a:hover, #home-search-list a:focus-visible { background: var(--community-accent); }
-#home-search-list small { grid-column: 1 / -1; color: var(--ui-muted, #5d4c4c); overflow-wrap: anywhere; }
-.search-result-type { color: var(--ui-accent, var(--maroon)); font-size: .72rem; }
+.welcome-isko {
+  display: block;
+  width: min(78vw, 340px, 54dvh);
+  height: auto;
+  animation: login-brand-in .42s ease-out both;
+}
+.login-welcome {
+  text-align: center;
+  font: 700 clamp(1.55rem, 4.7vw, 3rem) / 1.15 Georgia, serif;
+  animation: login-brand-in .42s .24s ease-out both;
+}
+@keyframes login-brand-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes login-reveal {
+  0%, 76% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .show-login-transition .login-transition { display: none; }
+}

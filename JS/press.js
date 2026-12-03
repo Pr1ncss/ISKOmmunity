@@ -1,6 +1,6 @@
-﻿const articles = document.getElementById("articles");
+const articles = document.getElementById("articles");
 const articleIndex = document.getElementById("article-index");
-const search = document.getElementById("header-search");
+const search = document.getElementById("section-search");
 const empty = document.getElementById("article-empty");
 
 function renderArticles() {

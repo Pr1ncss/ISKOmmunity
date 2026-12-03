@@ -14,7 +14,10 @@
   <script src="JS/interface-language.js" defer></script>
   <script src="JS/local-accounts.js" defer></script>
   <script src="JS/site-preferences.js" defer></script>
+  <script src="JS/campus-news.js" defer></script>
   <script src="JS/iskaganapan.js" defer></script>
+  <script src="JS/market-products.js" defer></script>
+  <script src="JS/homepage-search.js" defer></script>
 </head>
 <body>
   <main class="stage">
@@ -22,15 +25,11 @@
       <header class="topbar site-header">
         <a class="site-wordmark" href="homepage.html">ISKOmmunity</a>
         <form class="site-search" role="search">
-          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
+          <button type="submit" aria-label="Search the website"><svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
             <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="2"></circle>
             <path d="m15.4 15.4 4.1 4.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
-          </svg>
-          <input type="search" aria-label="Search events" placeholder="Search campus events" id="header-search">
-          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" fill="currentColor"></path>
-            <path d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V21m-3 0h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
-          </svg>
+          </svg></button>
+          <input id="header-search" type="search" aria-label="Search the website" placeholder="Search" autocomplete="off" aria-controls="home-search-results">
         </form>
         <nav class="site-navigation" aria-label="Main navigation">
           <a class="site-home" href="homepage.html" aria-label="Home">
@@ -53,9 +52,10 @@
         <div class="dashboard-content">
           <section class="agenda" id="events" aria-label="Campus events">
             <h2>Campus events</h2>
-            <p id="event-search-status" role="status" hidden>No events match your search.</p>
+            <form class="section-search" role="search"><input id="section-search" type="search" aria-label="Search campus events" placeholder="Search campus events"></form>
+              <p id="event-search-status" role="status" hidden>No events match your search.</p>
             <article class="day">
-              <h3><time datetime="2026-09-21">Monday, September 21, 2026</time></h3>
+              <h3><time datetime="2026-12-03">Thursday, December 3, 2026</time></h3>
               <ul>
                 <li>- 10:00 AM – Tech Innovators: Arduino Basics Workshop</li>
                 <li>- 1:00 PM – Literary Society: Poetry Sharing Circle</li>
@@ -64,21 +64,21 @@
               </ul>
             </article>
             <article class="day">
-              <h3><time datetime="2026-09-22">Tuesday, September 22, 2026</time></h3>
+              <h3><time datetime="2026-12-04">Friday, December 4, 2026</time></h3>
               <ul>
                 <li>- 9:00 AM – Science Society: Lab Safety Orientation</li>
                 <li>- 10:00 AM – Tech Innovators: Arduino Basics Workshop</li>
               </ul>
             </article>
             <article class="day">
-              <h3><time datetime="2026-09-23">Wednesday, September 23, 2026</time></h3>
+              <h3><time datetime="2026-12-05">Saturday, December 5, 2026</time></h3>
               <ul>
                 <li>- 6:00 PM – Sports Council: Friendly Basketball Match</li>
                 <li>- 7:00 PM – Alumni Association: Networking Chat</li>
               </ul>
             </article>
             <article class="day" id="python-workshop">
-              <h3><time datetime="2026-10-14">Wednesday, October 14, 2026</time></h3>
+              <h3><time datetime="2026-12-14">Monday, December 14, 2026</time></h3>
               <ul>
                 <li><a href="updates.html#python-workshop-update">SPARCS: Python Workshop</a></li>
               </ul>
@@ -102,25 +102,14 @@
           </aside>
 
           <div class="lower-row">
-            <section class="calendar" aria-label="September 2026 calendar">
-              <div class="calendar-toolbar">
-                <button class="calendar-nav" id="previous-month" type="button" aria-label="Previous month">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"></path></svg>
-                </button>
-                <div class="calendar-selectors">
-                  <select id="month-select" aria-label="Calendar month">
-                    <option value="0">Jan</option><option value="1">Feb</option><option value="2">Mar</option>
-                    <option value="3">Apr</option><option value="4">May</option><option value="5">Jun</option>
-                    <option value="6">Jul</option><option value="7">Aug</option><option value="8" selected>Sep</option>
-                    <option value="9">Oct</option><option value="10">Nov</option><option value="11">Dec</option>
-                  </select>
-                  <select id="year-select" aria-label="Calendar year"></select>
-                </div>
-                <button class="calendar-nav" id="next-month" type="button" aria-label="Next month">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"></path></svg>
-                </button>
-              </div>
-              <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Calendar dates"></div>
+            <section class="calendar" aria-labelledby="calendar-title">
+              <h2 id="calendar-title">Today</h2>
+              <time id="today-date"></time>
+              <table class="calendar-grid" id="calendar-grid">
+                <caption></caption>
+                <thead></thead>
+                <tbody></tbody>
+              </table>
             </section>
 
             <section class="class-schedule" aria-labelledby="class-schedule-title">

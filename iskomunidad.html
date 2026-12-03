@@ -11,23 +11,22 @@
   <script src="JS/interface-language.js" defer></script>
   <script src="JS/local-accounts.js" defer></script>
   <script src="JS/site-preferences.js" defer></script>
+  <script src="JS/campus-news.js" defer></script>
   <script src="JS/organization-membership.js" defer></script>
   <script src="JS/iskomunidad.js" defer></script>
+  <script src="JS/market-products.js" defer></script>
+  <script src="JS/homepage-search.js" defer></script>
 </head>
 <body>
   <div class="community-page">
       <header class="topbar site-header">
         <a class="site-wordmark" href="homepage.html">ISKOmmunity</a>
         <form class="site-search" role="search">
-          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
+          <button type="submit" aria-label="Search the website"><svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
             <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="2"></circle>
             <path d="m15.4 15.4 4.1 4.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
-          </svg>
-          <input type="search" aria-label="Search organizations and clubs" placeholder="Search organizations and clubs" id="header-search">
-          <svg class="site-search-icon" aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" fill="currentColor"></path>
-            <path d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V21m-3 0h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
-          </svg>
+          </svg></button>
+          <input id="header-search" type="search" aria-label="Search the website" placeholder="Search" autocomplete="off" aria-controls="home-search-results">
         </form>
         <nav class="site-navigation" aria-label="Main navigation">
           <a class="site-home" href="homepage.html" aria-label="Home">

@@ -98,21 +98,27 @@ button:hover, button[aria-pressed="true"] { background: var(--community-accent);
   text-align: center;
 }
 
-.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 10px; }
+.product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 
 .product-card {
+  --product-padding: clamp(10px, 1.25vw, 16px);
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  padding: var(--product-padding);
   overflow: hidden;
   border: 1px solid var(--community-border);
   background: var(--ui-control, white);
   box-shadow: 0 4px 14px rgba(69, 22, 22, .07);
 }
+.product-card:target { border-color: var(--ui-accent, var(--maroon)); }
 
 .product-photo {
-  width: min(100%, 124px);
-  aspect-ratio: 1;
+  width: min(100%, 260px);
+  flex: none;
   align-self: center;
+  aspect-ratio: 1;
+  border-radius: 8px;
   background: white url("../ikotmarket_assets/products.png") no-repeat;
   background-size: 300% 200%;
   background-position: var(--photo-x) var(--photo-y);
@@ -120,15 +126,19 @@ button:hover, button[aria-pressed="true"] { background: var(--community-accent);
 
 #featured .product-card:first-child .product-photo { background-size: 285% 200%; }
 #featured .product-card:nth-child(2) .product-photo { background-position-x: 53%; }
-.product-photo.is-photo { background: var(--ui-control, #fff); }
+.product-photo.is-photo {
+  padding: clamp(5px, .7vw, 10px);
+  background: var(--community-accent);
+}
 .product-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 .product-details {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 8px 10px 10px;
+  padding-top: var(--product-padding);
 }
+.product-photo[hidden] + .product-details { padding-top: 0; }
 
 .product-rating { margin: 0 0 4px; color: var(--ui-accent, #89501e); letter-spacing: .12em; font-size: .9rem; }
 .product-details h3 { margin: 0; color: var(--ui-text, #32191a); font-size: 1rem; line-height: 1.35; }
@@ -199,20 +209,30 @@ button:hover, button[aria-pressed="true"] { background: var(--community-accent);
   padding: 10px 0;
   border-bottom: 1px solid var(--community-border);
 }
-#cart-total { margin-bottom: 0; font-weight: 600; }
+#cart-items label { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#cart-items label input { flex: none; accent-color: var(--maroon); }
+#cart-items label span { overflow-wrap: anywhere; }
+#order-status:empty { display: none; }
+#order-history { margin-top: 12px; }
+#past-orders { padding-inline-start: 20px; }
+#cart-total { margin-bottom: 10px; font-weight: 600; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 900px) {
   body > .market { height: 100dvh; min-height: 0; overflow: hidden; }
 }
 
+@media (max-width: 1050px) {
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 680px) {
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .market-toolbar h1 { flex-basis: 100%; }
   .market-actions { gap: 6px; }
 }
 
 @media (max-width: 420px) {
-  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .product-footer { flex-wrap: wrap; }
 }
 

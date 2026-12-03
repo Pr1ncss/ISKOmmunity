@@ -1,5 +1,5 @@
 const conversations = [...document.querySelectorAll(".conversation")];
-const contactSearches = [document.getElementById("contact-search"), document.getElementById("header-search")];
+const contactSearch = document.getElementById("contact-search");
 const contactSearchStatus = document.getElementById("conversation-search-status");
 function filterConversations(value) {
   const query = value.trim().toLowerCase().replace(/^@/, "");
@@ -15,22 +15,19 @@ function filterConversations(value) {
   if (!query) return;
   return matches.find((link) => link.hash.slice(1).toLowerCase() === query) || matches[0];
 }
-for (const field of contactSearches) {
-  field.addEventListener("input", () => {
-    for (const other of contactSearches) {
-      if (other !== field) other.value = field.value;
-    }
-    filterConversations(field.value);
-  });
-  field.form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const match = filterConversations(field.value);
-    if (match) {
-      match.click();
-      heading.focus();
-    }
-  });
-}
+contactSearch.addEventListener("input", () => filterConversations(contactSearch.value));
+contactSearch.form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const match = filterConversations(contactSearch.value);
+  if (match) {
+    match.click();
+    heading.focus();
+  }
+});
+window.addEventListener("hashchange", () => {
+  const match = conversations.find((link) => link.hash === location.hash);
+  if (match && match !== current) match.click();
+});
 const chat = document.querySelector(".chat-shell");
 const heading = document.querySelector(".chat-header h2");
 const messages = document.querySelector(".messages");

@@ -1,7 +1,6 @@
-﻿const directory = document.getElementById("org-dialog");
+const directory = document.getElementById("org-dialog");
 const category = document.getElementById("group-category");
 const groupSearch = document.getElementById("group-search");
-const headerSearch = document.getElementById("header-search");
 const discoverySearch = document.getElementById("discovery-search");
 const directoryStatus = document.getElementById("directory-status");
 const applicationStatus = document.getElementById("application-status");
@@ -22,7 +21,7 @@ const groups = new Map([...directory.querySelectorAll("[data-org]")].map((card) 
 const membership = readOrganizationMembership(groups.keys());
 
 const announcements = [
-  { org: "sparcs", title: "Python Workshop", body: "Bring a laptop and your UP Mail account. We’ll build a small Python project together, and beginners are welcome.", label: "Workshop · October 14, 2026", href: "iskaganapan.html#python-workshop", link: "View event" },
+  { org: "sparcs", title: "Python Workshop", body: "Bring a laptop and your UP Mail account. We’ll build a small Python project together, and beginners are welcome.", label: "Workshop · December 14, 2026", href: "iskaganapan.html#python-workshop", link: "View event" },
   { org: "koro", title: "Open rehearsal for the campus showcase", body: "Members can bring their sheet music and a pencil to the next choir rehearsal.", label: "Rehearsal" },
   { org: "sparcs", title: "Peer code review circle", body: "Bring a small program or a bug you’re working on. We’ll pair up to review code and talk through possible fixes.", label: "Member activity" },
   { org: "koro", title: "Song suggestions for the next set", body: "Bring a choral piece you would like the group to try at the next rehearsal.", label: "Repertoire planning" },
@@ -156,10 +155,9 @@ document.getElementById("org-discovery").addEventListener("submit", (event) => {
   event.preventDefault();
   openDirectory(discoverySearch.value);
 });
-headerSearch.form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  openDirectory(headerSearch.value);
-});
 
 renderMembership();
-if (location.hash === "#org-dialog") openDirectory("");
+if (location.hash === "#org-dialog") {
+  const org = new URLSearchParams(location.search).get("org");
+  openDirectory(groups.get(org)?.name || "");
+}

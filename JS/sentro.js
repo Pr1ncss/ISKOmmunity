@@ -1,4 +1,4 @@
-﻿const search = document.getElementById("header-search");
+const search = document.getElementById("section-search");
 const settingsTitle = document.getElementById("settings-title");
 const groups = [...document.querySelectorAll(".settings-group")];
 const empty = document.getElementById("settings-empty");
@@ -17,6 +17,19 @@ const settingContent = document.getElementById("setting-content");
 const settingStatus = document.getElementById("setting-status");
 const profileDetails = document.querySelector(".profile-details");
 const profileOrganizations = document.getElementById("profile-organizations");
+const logoutDialog = document.getElementById("logout-dialog");
+
+document.getElementById("open-logout").addEventListener("click", () => {
+  logoutDialog.returnValue = "";
+  logoutDialog.showModal();
+});
+logoutDialog.addEventListener("close", () => {
+  if (logoutDialog.returnValue !== "logout") return;
+  sessionStorage.removeItem(activeAccountKey);
+  sessionStorage.removeItem(registeredEmailKey);
+  sessionStorage.removeItem("iskommunity.loginTransition");
+  window.location.replace("lisupage.html");
+});
 
 function renderProfileOrganizations() {
   const membership = readOrganizationMembership();

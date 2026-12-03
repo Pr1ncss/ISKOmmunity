@@ -65,6 +65,10 @@ if (document.querySelector('.site-navigation a[href="updates.html"][aria-current
 }
 applySitePreferences();
 applyProfileLabel();
+const accountOnPageLoad = readActiveAccountEmail();
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted && readActiveAccountEmail() !== accountOnPageLoad) location.reload();
+});
 document.addEventListener("interface-language-change", applyProfileLabel);
 window.addEventListener("storage", (event) => {
   if (event.key === sitePreferencesKey || event.key === null) applySitePreferences();

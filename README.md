@@ -26,7 +26,7 @@ Your Sign-Up username becomes your display name in Sentro and is used on new pos
 
 ### Home and Campus Press
 
-1. Open the [homepage](homepage.html). Use the search bar to find posts, campus news, or pages by name or topic.
+1. Open the [homepage](homepage.html). The header Search box works across the site. Use it to find pages, posts, articles, events, organizations, conversations, and products.
 2. Select Open schedule in the Campus events card to see the full agenda. Select Campus Press to browse full news articles.
 3. To write a feed post, select What's on your mind, enter your text, and add a photo or video if needed. Select Post when you are ready.
 
@@ -47,6 +47,7 @@ Your Sign-Up username becomes your display name in Sentro and is used on new pos
 1. Open [Ikot Market](ikotmarket.html). Search for a product by name or description. Use the heart button to save a product or open the cart to review items you added.
 2. To sell an item, select Sell an item. Enter the item name, price in Philippine pesos, condition, and description. You can add a JPEG, PNG, or WebP photo up to 1 MB.
 3. Select Publish listing. Find it under Your listings to edit the details, mark it as sold, relist it, or remove it.
+4. Select Buy now to review one product, or open Cart and check only the items you want to order. Select Place order to record the order in this browser. Unselected cart items and saved products stay available.
 
 ### ISKonektado and UPdates
 
@@ -56,7 +57,7 @@ Your Sign-Up username becomes your display name in Sentro and is used on new pos
 
 ### ISKaganapan
 
-1. Open [ISKaganapan](iskaganapan.html) to see campus events and the calendar. Use the month and year controls to view another date.
+1. Open [ISKaganapan](iskaganapan.html) to see the December 2026 campus schedule and today's date in Philippine time. The calendar highlights today for reference.
 2. Under To-do list, enter a task and select Add task. Edit the task directly, tick its checkbox when finished, or remove it.
 3. Under Class Schedule, select Add class and enter the class name, date, start time, and end time. Scroll within the schedule card to see more entries.
 
@@ -66,6 +67,7 @@ Your Sign-Up username becomes your display name in Sentro and is used on new pos
 2. In Settings, open Theme and choose Light or Dark. Open Language Selection to switch between English and Filipino for the interface.
 3. Use Accessibility Options to reduce motion or strengthen keyboard focus outlines. On the homepage, press Tab and then Enter on Skip to content to move straight to the feed.
 4. Use Data & Storage to download a JSON copy of your browser data. Uploaded files are excluded from this export.
+5. To sign out, open Account settings and select Log out. Select Cancel to stay signed in or Log out to confirm.
 
 ## How the project works
 
@@ -73,4 +75,4 @@ ISKOmmunity uses HTML, CSS, and JavaScript and runs directly in the browser. The
 
 The site saves settings, planner entries, memberships, marketplace listings, and conversations in the browser you use. Uploaded Aral Hub resources and feed attachments use IndexedDB. Use the same browser profile and site address to see your saved changes.
 
-The site includes sample campus content. Sign-up and password checks run in the current browser. Shared accounts, access control for pages, message delivery between users, listings shared across devices, and online checkout require a backend.
+The site includes sample campus content. Sign-up, password checks, and order records stay in the current browser. Shared accounts, access control for pages, message delivery between users, listings shared across devices, payments, and sending orders to sellers require a backend.

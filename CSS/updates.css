@@ -32,7 +32,6 @@
   background: var(--community-surface);
 }
 .updates-list > li:target { border-color: var(--maroon); }
-.updates-empty { width: fit-content; padding: 12px; background: var(--community-surface); }
 
 .update-icon {
   display: grid;
