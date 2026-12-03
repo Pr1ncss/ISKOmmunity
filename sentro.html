@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Edit your ISKOmmunity profile and manage language, appearance, accessibility, and privacy settings.">
   <title>ISKOmmunity | Sentro</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="homepage_assets/isko-favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Rampart+One&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="CSS/sentro.css">
   <link rel="stylesheet" href="CSS/community-theme.css">
@@ -16,6 +17,8 @@
   <script src="JS/sentro.js" defer></script>
   <script src="JS/market-products.js" defer></script>
   <script src="JS/homepage-search.js" defer></script>
+  <script src="JS/isko-character.js" defer></script>
+  <script src="JS/help-center.js" defer></script>
 </head>
 <body>
   <div class="profile-page">
@@ -134,18 +137,6 @@
       <button value="cancel" autofocus>Cancel</button>
       <button value="logout">Log out</button>
     </form>
-  </dialog>
-  <dialog class="post-dialog settings-dialog" id="help-dialog" aria-labelledby="help-title">
-    <h2 id="help-title">Help Center &amp; FAQs</h2>
-    <details>
-      <summary>Where are my changes saved?</summary>
-      <p>Profile edits and planner entries are saved in this browser. You can export saved browser settings from Data &amp; Storage before clearing site data.</p>
-    </details>
-    <details>
-      <summary>Can I manage my account?</summary>
-      <p>You can register and log in on this browser. Password recovery and two-factor authentication require a connected account service.</p>
-    </details>
-    <form method="dialog"><button type="submit" autofocus>Close</button></form>
   </dialog>
   <dialog class="post-dialog settings-dialog" id="settings-dialog" aria-labelledby="setting-title">
     <h2 id="setting-title"></h2>

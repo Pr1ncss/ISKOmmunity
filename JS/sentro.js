@@ -73,9 +73,6 @@ document.getElementById("edit-profile").addEventListener("click", () => {
   profileDialog.showModal();
 });
 document.getElementById("cancel-profile").addEventListener("click", () => profileDialog.close());
-document.getElementById("open-help").addEventListener("click", () => {
-  document.getElementById("help-dialog").showModal();
-});
 
 function changePreferences(changes, message = "Preference saved.") {
   try {

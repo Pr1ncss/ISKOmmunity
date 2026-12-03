@@ -611,6 +611,64 @@ select {
 }
 
 .post-dialog::backdrop { background: rgb(40 14 14 / 55%); }
+.isko-help-launcher {
+  position: fixed;
+  z-index: 20;
+  inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  width: 66px;
+  padding: 2px 4px 6px;
+  border: 1px solid #d7a86a;
+  border-radius: 18px;
+  background: #691c2d;
+  color: #fff6e8;
+  box-shadow: 0 4px 14px var(--shadow);
+  font: 600 .78rem/1.2 "Poppins", "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+.isko-help-launcher:hover { background: #81283b; }
+.isko-help-launcher:focus-visible { outline: 2px solid var(--ui-accent, var(--maroon)); outline-offset: 3px; }
+.isko-help-launcher canvas { display: block; width: 56px; height: 49px; }
+.isko-help-dialog {
+  inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
+  width: min(400px, calc(100% - 24px));
+  max-height: min(540px, 78dvh);
+  margin: 0;
+}
+.isko-help-header {
+  position: sticky;
+  z-index: 1;
+  top: -16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -8px 0 8px;
+  padding: 8px 0;
+  background: var(--ui-control, #fff9f8);
+}
+.isko-help-header h2 { margin: 0; font-size: 1.15rem; }
+.isko-help-header button {
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--community-border);
+  border-radius: 5px;
+  background: var(--community-accent);
+  color: inherit;
+  cursor: pointer;
+}
+.isko-help-dialog details { border-top: 1px solid var(--community-border); }
+.isko-help-topic + .isko-help-topic { margin-top: 16px; }
+.isko-help-topic h3 { margin: 0 0 6px; font-size: .88rem; }
+.isko-help-dialog summary { padding: 10px 2px; font-size: .9rem; cursor: pointer; }
+.isko-help-dialog details p { margin: 0 2px 12px; color: var(--ui-text, #32191a); font-size: .86rem; }
+@media (max-width: 650px) {
+  body:has(.messenger) .isko-help-launcher {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
 .post-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .post-dialog-heading h2 { margin: 0; font-size: 1.125rem; }
 .post-dialog-close {
